@@ -2,101 +2,30 @@
 
 \subsection{Patients}
 
-Patients who received MT, with or without IVT, had more severe strokes and less pre-stroke disability than those who received IVT alone, and those who received MT alone were far more likely to have AF and to be taking anticoagulants (Table~\ref{tab:matching}). Matching produced closely balanced groups, and at most 2.6\% of any group could not be matched, although diabetes, and to a lesser extent hypertension, were less common in patients given MT than in their matched controls (these comorbidities were not used for matching; see Sensitivity analyses).
-
-{\small
-\begin{longtable}[]{@{}llll@{}}
-\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis and anticoagulant use for AF; each control could be used for up to three treated patients.}\\
-\toprule
-\textbf{Treatment group} & \textbf{Feature} & \textbf{Treated} & \textbf{Untreated} \\
-\midrule
-\endfirsthead
-\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued}}\\
-\endhead
-\endlastfoot
-Early IVT only (n=27536) & Pre-stroke mRS & 1.00 (1.31) & 1.00 (1.31) \\
-& NIHSS score & 12.58 (6.11) & 12.52 (6.17) \\
-& Age & 74.28 (13.28) & 74.28 (13.28) \\
-& Congestive heart failure & 0.05 (0.23) & 0.06 (0.23) \\
-& Hypertension & 0.55 (0.50) & 0.56 (0.50) \\
-& Diabetes & 0.21 (0.41) & 0.24 (0.43) \\
-& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) \\
-& AF diagnosis & 0.21 (0.41) & 0.21 (0.41) \\
-Late IVT only (n=1183) & Pre-stroke mRS & 0.97 (1.29) & 0.97 (1.29) \\
-& NIHSS score & 11.89 (5.89) & 11.82 (5.96) \\
-& Age & 73.93 (13.22) & 73.93 (13.22) \\
-& Congestive heart failure & 0.06 (0.23) & 0.05 (0.22) \\
-& Hypertension & 0.57 (0.50) & 0.57 (0.50) \\
-& Diabetes & 0.23 (0.42) & 0.25 (0.43) \\
-& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) \\
-& AF diagnosis & 0.20 (0.40) & 0.20 (0.40) \\
-Early MT only (n=1078) & Pre-stroke mRS & 0.75 (0.89) & 0.75 (0.89) \\
-& NIHSS score & 17.75 (5.88) & 17.59 (6.13) \\
-& Age & 73.14 (12.65) & 73.14 (12.65) \\
-& Congestive heart failure & 0.11 (0.31) & 0.09 (0.29) \\
-& Hypertension & 0.54 (0.50) & 0.58 (0.49) \\
-& Diabetes & 0.17 (0.38) & 0.25 (0.43) \\
-& Anticoagulant for AF & 0.53 (0.50) & 0.53 (0.50) \\
-& AF diagnosis & 0.58 (0.49) & 0.58 (0.49) \\
-Late MT only (n=1840) & Pre-stroke mRS & 0.62 (0.84) & 0.62 (0.84) \\
-& NIHSS score & 15.89 (5.96) & 15.69 (6.17) \\
-& Age & 72.51 (13.19) & 72.51 (13.19) \\
-& Congestive heart failure & 0.07 (0.26) & 0.08 (0.27) \\
-& Hypertension & 0.53 (0.50) & 0.56 (0.50) \\
-& Diabetes & 0.18 (0.38) & 0.22 (0.42) \\
-& Anticoagulant for AF & 0.39 (0.49) & 0.39 (0.49) \\
-& AF diagnosis & 0.47 (0.50) & 0.47 (0.50) \\
-Early IVT + Early MT (n=2288) & Pre-stroke mRS & 0.42 (0.74) & 0.42 (0.74) \\
-& NIHSS score & 17.26 (5.89) & 17.10 (6.16) \\
-& Age & 69.66 (13.00) & 69.66 (13.00) \\
-& Congestive heart failure & 0.04 (0.20) & 0.04 (0.20) \\
-& Hypertension & 0.47 (0.50) & 0.51 (0.50) \\
-& Diabetes & 0.14 (0.34) & 0.22 (0.41) \\
-& Anticoagulant for AF & 0.03 (0.16) & 0.03 (0.16) \\
-& AF diagnosis & 0.23 (0.42) & 0.23 (0.42) \\
-Early IVT + Late MT (n=2688) & Pre-stroke mRS & 0.40 (0.73) & 0.40 (0.73) \\
-& NIHSS score & 16.13 (6.02) & 15.93 (6.19) \\
-& Age & 70.48 (13.45) & 70.48 (13.45) \\
-& Congestive heart failure & 0.04 (0.20) & 0.05 (0.21) \\
-& Hypertension & 0.51 (0.50) & 0.51 (0.50) \\
-& Diabetes & 0.16 (0.37) & 0.21 (0.41) \\
-& Anticoagulant for AF & 0.03 (0.17) & 0.03 (0.17) \\
-& AF diagnosis & 0.24 (0.43) & 0.24 (0.43) \\
-Late IVT + Late MT (n=141) & Pre-stroke mRS & 0.45 (0.70) & 0.45 (0.70) \\
-& NIHSS score & 15.06 (6.03) & 14.93 (6.37) \\
-& Age & 70.20 (13.50) & 70.20 (13.50) \\
-& Congestive heart failure & 0.05 (0.22) & 0.02 (0.14) \\
-& Hypertension & 0.48 (0.50) & 0.55 (0.50) \\
-& Diabetes & 0.25 (0.43) & 0.17 (0.38) \\
-& Anticoagulant for AF & 0.04 (0.20) & 0.04 (0.20) \\
-& AF diagnosis & 0.17 (0.38) & 0.17 (0.38) \\
-\bottomrule
-\label{tab:matching}
-\end{longtable}
-}
+Patients given MT had more severe strokes (mean NIHSS score 15.06--17.75 against 11.89--12.58 with IVT alone) and less pre-stroke disability than those given IVT alone, and those given MT alone were more likely to have AF and to be taking anticoagulants (Supplementary Table~\ref{tab:matching}). Matching produced closely balanced groups on the matched characteristics; diabetes and hypertension, which were not used for matching, were less common in patients given MT than in their matched controls.
 
 \subsection{Effect of each treatment strategy}
 
-Every treatment strategy was associated with a higher chance of a good outcome (Table~\ref{tab:effects}). All three methods found that early IVT plus early MT gave the largest benefit: 46.5\% of treated patients had a good outcome against 23.0\% of matched controls, the S-learner odds ratio was 3.2 (log odds ratio 1.16), and the causal forest estimated a gain of 23.7 percentage points. Early MT alone gave the next largest benefit, followed by early IVT alone. The causal forest and matching gave similar gains for every strategy, differing by 2.2 percentage points or less. In the S-learner, late treatment gave about half to two thirds of the benefit of early treatment on the log odds scale, and early IVT followed by late MT gave no more than early IVT alone. Only 141 patients received both treatments late, and their estimates were imprecise.
+Every treatment strategy was associated with a higher chance of a good outcome (Table~\ref{tab:effects}). Early IVT plus early MT gave the largest benefit in all three methods: 46.5\% of treated patients had a good outcome against 23.0\% of matched controls (difference 23.5 percentage points, 95\% CI 20.8--26.2; causal forest 23.7, 21.3--26.2; S-learner odds ratio 3.18, 2.85--3.55), followed by early MT alone and early IVT alone. Target trial emulation and the causal forest differed by 2.7 percentage points or less for every strategy. Late treatment gave smaller benefits than early treatment, and early IVT followed by late MT gave about the same benefit as early IVT alone (S-learner odds ratio 1.83, 1.67--2.00, against 1.90, 1.81--2.00). Estimates for the 141 patients treated late with both were imprecise.
 
 \begin{table}[htbp]
 \centering
-\caption{Estimated effect of each treatment strategy on a good outcome at discharge (mRS 0--2, or no worse than before the stroke), by method. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Target trial emulation: percentage with a good outcome in treated patients and matched controls, and the difference (percentage points), with 95\% confidence intervals. S-learner: mean log odds ratio, treated \textit{vs} untreated (95\% CI from 30 bootstrap refits of the model); a log odds ratio of 0.69 corresponds to an odds ratio of 2.0, and 1.10 to 3.0. Causal forest: average treatment effect in the treated, percentage points (95\% CI); 67 patients with missing data excluded. $n$: patients in each group before matching. $^{**}p<0.01$.}
+\caption{Estimated effect of each treatment strategy on a good outcome at discharge (mRS 0--2, or no worse than before the stroke), by method. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Target trial emulation: percentage with a good outcome in treated patients and matched controls, and the difference (percentage points), with 95\% confidence intervals. S-learner: odds ratio, treated \textit{vs} untreated (the exponentiated mean of the individual log odds ratios; 95\% CI from 30 bootstrap refits of the model). Causal forest: average treatment effect in the treated, percentage points (95\% CI); 67 patients with missing data excluded. $n$: patients in each group before matching. $^{**}p<0.01$.}
 \label{tab:effects}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrll@{}}
 \toprule
  & & \multicolumn{3}{c}{Target trial emulation} & S-learner & Causal forest \\
 \cmidrule(lr){3-5}
-Treatment strategy & $n$ & Treated (\%) & Control (\%) & Difference & Log odds ratio (95\% CI) & ATT, pp (95\% CI) \\
+Treatment strategy & $n$ & Treated (\%) & Control (\%) & Difference & Odds ratio (95\% CI) & ATT, pp (95\% CI) \\
 \midrule
-Early IVT only & 27,695 & 49.0 (48.5--49.6) & 36.6 (36.1--37.2) & 12.4 (11.6--13.2)$^{**}$ & 0.64 (0.59--0.69)$^{**}$ & 13.1 (12.2--13.9)$^{**}$ \\
-Late IVT only & 1,189 & 47.3 (44.4--50.1) & 40.9 (38.1--43.7) & 6.3 (2.3--10.3)$^{**}$ & 0.41 (0.29--0.53)$^{**}$ & 8.5 (5.7--11.2)$^{**}$ \\
-Early MT only & 1,107 & 39.1 (36.1--42.0) & 21.9 (19.4--24.4) & 17.2 (13.3--21.0)$^{**}$ & 1.00 (0.86--1.14)$^{**}$ & 17.6 (14.1--21.1)$^{**}$ \\
-Late MT only & 1,876 & 33.5 (31.3--35.6) & 25.2 (23.2--27.2) & 8.3 (5.3--11.2)$^{**}$ & 0.47 (0.37--0.58)$^{**}$ & 8.5 (6.3--10.8)$^{**}$ \\
-Early IVT + early MT & 2,309 & 46.5 (44.5--48.5) & 23.0 (21.3--24.7) & 23.5 (20.8--26.2)$^{**}$ & 1.16 (1.05--1.27)$^{**}$ & 23.7 (21.2--26.2)$^{**}$ \\
-Early IVT + late MT & 2,714 & 37.2 (35.4--39.0) & 26.2 (24.6--27.9) & 11.0 (8.5--13.4)$^{**}$ & 0.60 (0.51--0.69)$^{**}$ & 12.0 (9.8--14.1)$^{**}$ \\
-Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28.1)$^{**}$ & 0.69 (0.38--0.99)$^{**}$ & 14.9 (5.7--24.1)$^{**}$ \\
+Early IVT only & 27,695 & 49.0 (48.5--49.6) & 36.6 (36.1--37.2) & 12.4 (11.6--13.2)$^{**}$ & 1.90 (1.81--2.00)$^{**}$ & 13.0 (12.1--13.8)$^{**}$ \\
+Late IVT only & 1,189 & 47.3 (44.4--50.1) & 40.9 (38.1--43.7) & 6.3 (2.3--10.3)$^{**}$ & 1.51 (1.34--1.71)$^{**}$ & 8.4 (5.7--11.1)$^{**}$ \\
+Early MT only & 1,107 & 39.1 (36.1--42.0) & 21.9 (19.4--24.4) & 17.2 (13.3--21.0)$^{**}$ & 2.71 (2.36--3.11)$^{**}$ & 17.5 (14.1--20.9)$^{**}$ \\
+Late MT only & 1,876 & 33.5 (31.3--35.6) & 25.2 (23.2--27.2) & 8.3 (5.3--11.2)$^{**}$ & 1.60 (1.45--1.78)$^{**}$ & 8.5 (6.2--10.8)$^{**}$ \\
+Early IVT + early MT & 2,309 & 46.5 (44.5--48.5) & 23.0 (21.3--24.7) & 23.5 (20.8--26.2)$^{**}$ & 3.18 (2.85--3.55)$^{**}$ & 23.7 (21.3--26.2)$^{**}$ \\
+Early IVT + late MT & 2,714 & 37.2 (35.4--39.0) & 26.2 (24.6--27.9) & 11.0 (8.5--13.4)$^{**}$ & 1.83 (1.67--2.00)$^{**}$ & 12.0 (9.9--14.1)$^{**}$ \\
+Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28.1)$^{**}$ & 1.98 (1.46--2.69)$^{**}$ & 14.3 (4.4--24.2)$^{**}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -104,29 +33,29 @@ Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28
 
 \subsection{Effect of time to treatment}
 
-On straight-line fits, the benefit of each treatment given alone declined steadily with delay (Supplementary Figures~\ref{fig:s_learner_time_thrombolysis} and~\ref{fig:s_learner_time_thrombectomy}), reaching zero at 406 minutes (6.8 hours; 95\% CI 402--409) for IVT and 570 minutes (9.5 hours; 563--577) for MT. The IVT figure is an extrapolation beyond the 6-hour limit for IVT in this cohort, and neither figure is a treatment time limit. For MT, each hour of delay multiplied the odds ratio for a good outcome by about 0.86. The effects of the two treatment times were not independent (Supplementary Figure~\ref{fig:s_learner_heatmap_log odds}). For a fixed time to MT, benefit was greater the earlier IVT had been given: with MT at 240--300 minutes, the log odds ratio rose from 0.68 without IVT to 1.06 with IVT at 60--120 minutes. For a fixed time to IVT, benefit fell the later MT followed: with IVT at 60--120 minutes, it fell from 1.71 with MT at 60--120 minutes to 0.81 with MT at 360--420 minutes, close to the 0.84 for IVT alone. The benefit of early combined treatment (1.16) was less than the sum of those of early IVT alone and early MT alone (0.64 and 1.00).
+The benefit of each treatment given alone declined steadily with delay: for every hour, the odds ratio for a good outcome was multiplied by 0.855 for IVT and 0.861 for MT, reaching no benefit at 6.8 hours (406 minutes; 95\% CI 402--409) for IVT, an extrapolation beyond the 6-hour limit for IVT in this cohort, and 9.5 hours (570 minutes; 563--577) for MT (Supplementary Section~\ref{sec:te_sl}). The two treatment times interacted (Supplementary Figure~\ref{fig:s_learner_heatmap_log odds}): with MT at 240--300 minutes, the odds ratio was 2.9 after IVT at 60--120 minutes, against 2.0 without IVT, and the odds ratio for early combined treatment (3.18) was less than the product of those for early IVT alone and early MT alone (1.90 $\times$ 2.71 $=$ 5.15).
 
-Figure~\ref{fig:main_mt_time_by_ivt} shows the net benefit of treatment (MT alone, or IVT followed by MT, against no reperfusion treatment) by time to MT in patients who had received no IVT, or IVT within 2 hours, at 2--3 hours or at 3--4.5 hours from onset. The earlier IVT was given, the greater the net benefit at any time to MT: compared with MT alone at the same time, IVT within 2 hours added 0.42 log odds units when MT took place at 6 hours, IVT at 2--3 hours 0.21, and IVT at 3--4.5 hours 0.16. In each IVT group, the net benefit fell to the mean benefit of the same IVT given alone when MT took place at about 4.5 to 6 hours after onset (267, 280 and 352 minutes respectively). Within each patient, the additional benefit of MT over IVT alone (Supplementary Figure~\ref{fig:s_learner_mt_time_by_ivt}) was much smaller than without IVT: with MT at 4 hours, the log odds ratio was 0.09 after IVT within 2 hours, 0.15 after IVT at 2--3 hours and 0.26 after IVT at 3--4.5 hours, against 0.79 without IVT. It fell to zero with MT at about 4.6 hours (274 minutes), 4.7 hours (281 minutes) and 5.7 hours (343 minutes) after onset respectively, and was slightly below zero thereafter, whereas without IVT the benefit of MT fell to zero only at about 11 hours (665 minutes); this is later than the 9.5 hours from the straight-line fit because the spline allows the decline to flatten after the first four hours.
+Figure~\ref{fig:main_mt_time_by_ivt} shows the net benefit of MT, alone or after IVT, by time to MT. The earlier IVT was given, the greater the net benefit at any time to MT: with MT at 6 hours, IVT within 2 hours multiplied the odds ratio by 1.52 compared with MT alone, IVT at 2--3 hours by 1.23 and IVT at 3--4.5 hours by 1.17. Within each patient, however, the additional benefit of MT over IVT alone was much smaller than without IVT, and fell to no additional benefit (an odds ratio of 1) with MT at about 4.6, 4.7 and 5.7 hours after onset in the three IVT groups, against about 11 hours without IVT (Supplementary Section~\ref{sec:te_sl_mt_time_by_ivt}).
 
 \begin{figure}
-    \centering
-    \includegraphics[width=0.65\linewidth]{images/s_learner/non_mild_stroke_early_arrival_good_outcome_s_learner_thrombectomy_time_net_benefit_by_thrombolysis.png}
-    \caption{S-learner estimate of the net benefit of treatment (log odds of a good outcome, treated \textit{vs} no reperfusion treatment) by onset-to-MT time (1--12 hours), in patients who received MT without IVT, or after IVT within 2 hours, at 2--3 hours or at 3--4.5 hours from onset. Points are individual patients; lines are natural cubic regression splines (four degrees of freedom) with 95\% confidence bands, which reflect variation between patients only. The dashed line indicates no benefit. The additional benefit of MT over IVT alone is shown in Supplementary Figure~\ref{fig:s_learner_mt_time_by_ivt}.}
-    \label{fig:main_mt_time_by_ivt}
+\centering
+\includegraphics[width=\linewidth]{images/s_learner/non_mild_stroke_early_arrival_good_outcome_s_learner_thrombectomy_time_net_benefit_by_thrombolysis_odds_ratio.png}
+\caption{S-learner estimate of the net benefit of treatment (treated \textit{vs} no reperfusion treatment) by onset-to-MT time, in patients given MT without IVT, or after IVT within 2 hours, at 2--3 hours or at 3--4.5 hours from onset, as a log odds ratio (left) and an odds ratio (right) of a good outcome. Points are individual patients; lines are natural cubic regression splines with 95\% confidence bands reflecting variation between patients only. Dashed lines indicate no benefit.}
+\label{fig:main_mt_time_by_ivt}
 \end{figure}
 
 \subsection{Characteristics associated with greater benefit}
 
-The features most associated with the size of benefit were stroke severity, the type and timing of treatment, the stroke team attended, age and pre-stroke disability (Figure~\ref{fig:main_s_learner_benefit_shap_mrs_2}). Benefit increased with stroke severity up to an NIHSS score of about 20, and was smaller with greater pre-stroke disability and in patients aged 80 or over.
+Benefit was greater with more severe strokes (up to an NIHSS score of about 20) and smaller with greater pre-stroke disability and in patients aged 80 or over; the type and timing of treatment and the stroke team attended also contributed (Figure~\ref{fig:main_s_learner_benefit_shap_mrs_2}).
 
 \begin{figure}
     \centering
     \includegraphics[width=1\linewidth]
 {images/s_learner/non_mild_stroke_early_arrival_good_outcome_s_learner_treatment_effect_shap_box_plots.png}
-    \caption{Patient characteristics associated with the predicted benefit of treatment. Each panel shows box plots of SHAP values (contribution to the log odds of a good outcome, treated \textit{vs} untreated) for each feature value; panels are ordered by average effect.}
+    \caption{Patient characteristics associated with the predicted benefit of treatment. Each panel shows box plots of SHAP values (contribution to the log odds of a good outcome, treated \textit{vs} untreated; a SHAP value of $x$ multiplies the odds ratio for treatment by $e^{x}$) for each feature value; panels are ordered by average effect.}
     \label{fig:main_s_learner_benefit_shap_mrs_2}
 \end{figure}
 
 \subsection{Sensitivity analyses}
 
-In every sensitivity analysis, each strategy remained associated with more good outcomes, mostly with changes of 3 percentage points or less (Supplementary Section~\ref{sec:sensitivity}). Adding comorbidities to the matching reduced the estimate for early MT alone from 17.2 to 12.6 percentage points, and adjusting for LVO, where recorded, increased the MT estimates. Additionally adjusting the causal forest for onset-to-scan time reduced the estimates for the four strategies that included early treatment by 2.7 to 8.5 percentage points (early IVT plus early MT from 23.7 to 15.2), but changed those for the late strategies by 1 percentage point or less. In the S-learner and causal forest analyses, the effects of IVT alone would survive a hidden confounder three times as strong as stroke severity or age, but one as strong as stroke severity or pre-stroke disability could remove or halve the benefit of MT. Deliberately leaving out a measured confounder gave the same picture in all three methods: without stroke severity, the MT estimates fell by 10--20 percentage points, to between $-$6 and $+$5 percentage points, whereas the IVT-alone estimates changed by 4 percentage points or less; leaving out pre-stroke disability reduced the estimates by up to 11 percentage points, and leaving out age changed them by about 3 percentage points or less (up to 5 in the 141 patients treated late with both) (Supplementary Section~\ref{sec:supp_loo}).
+Each strategy remained associated with more good outcomes in every sensitivity analysis, mostly with changes of 3 percentage points or less (Supplementary Section~\ref{sec:sensitivity}). Additionally adjusting the causal forest for onset-to-scan time reduced the estimates for strategies including early treatment by 2.7 to 8.1 percentage points (early combined treatment from 23.7 to 15.6), but changed those for late strategies by 1.2 percentage points or less. The effects of IVT alone would survive a hidden confounder three times as strong as stroke severity or age, but one as strong as stroke severity or pre-stroke disability could remove or halve the benefit of MT; consistent with this, leaving out stroke severity reduced the MT estimates by 10--20 percentage points but changed those for IVT alone by 4 percentage points or less (Supplementary Section~\ref{sec:supp_loo}).

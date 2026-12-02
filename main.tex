@@ -79,7 +79,7 @@
 %   1 = main paper only (no supplement)
 %   2 = supplement only
 %   3 = everything (main paper + supplement)
-\newcommand{\compilemode}{3}
+\newcommand{\compilemode}{1}
 
 \newif\ifincludemain
 \newif\ifincludesupplement
@@ -88,6 +88,18 @@
   \or \includemainfalse \includesupplementtrue  % 2: supplement only
   \or \includemaintrue  \includesupplementtrue  % 3: everything
   \else \errmessage{compilemode must be 1, 2 or 3}
+\fi
+
+% Main paper only: exclude the supplement from typesetting but keep its
+% cross-reference labels (read from chapters/8_supplement.aux).
+% Each mode reads the labels saved by the last compile that typeset the other
+% part, so compile in mode 3 after changing either part.
+\ifnum\compilemode=1
+  \includeonly{chapters/1_header,chapters/3_intro,chapters/4_methods,chapters/5_results,chapters/6_discussion,chapters/7_additional}
+\fi
+% Supplement only: exclude the main chapters but keep their labels
+\ifnum\compilemode=2
+  \includeonly{chapters/1_header,chapters/8_supplement}
 \fi
 
 % Number for supplementary material
@@ -115,9 +127,12 @@
 %TC:endignore
 
 %%%%%%%% Main paper
+% The main chapters are always \include'd. In supplement-only mode (2) they are
+% excluded by \includeonly, so they are not typeset, but their .aux files are
+% still read and references from the supplement to the main paper still work.
 \ifincludemain
-
 \newpage
+\fi
 
 \include{chapters/3_intro}
 \include{chapters/4_methods}
@@ -125,6 +140,7 @@
 \include{chapters/6_discussion}
 \include{chapters/7_additional}
 
+\ifincludemain
 %\section{References}
 \bibliographystyle{naturemag}
 %\bibliographystyle{plainnat}
@@ -136,19 +152,18 @@
 
 
 %%%%%%%% Supplement
+% The supplement is always \include'd. In main-only mode (1) it is excluded by
+% \includeonly (see Compile mode), so it is not typeset, but LaTeX still reads
+% its .aux file, so references to supplement sections, figures and tables in
+% the main paper keep their numbers.
 \ifincludesupplement
-
-\ifincludemain
-  \clearpage
-\fi
 \beginsupplement % Resets numbering
-\centerline{{\huge Supplementary Material}}
-\input{chapters/8_supplement}
-
+\fi
+\include{chapters/8_supplement}
+\ifincludesupplement
 % Supplement has its own reference list (citations use \citesupp{...})
 \bibliographystylesupp{naturemag}
 \bibliographysupp{references}
-
 \fi
 
 

@@ -1,3 +1,5 @@
+\centerline{{\huge Supplementary Material}}
+
 \section{Data cleaning}\label{sec:supp_cleaning}
 
 The study used an extract of SSNAP data for stroke admissions in 2020--2025 (Healthcare Quality Improvement Partnership data request HQIP515), with one record per admission. To protect anonymity, the extract gave age in 5-year bands, arrival date as month and year, arrival time in 4-hour periods, and event times in minutes relative to arrival at the first admitting stroke team. The extract was cleaned with a single notebook (\texttt{data/sam3/clean\_data.ipynb} in the code repository; Section~\ref{sec:supp_code}), which derived the variables used in the study, set implausible or inconsistent values to missing, and removed records that could not be used (Figure~\ref{fig:flow_cleaning}).

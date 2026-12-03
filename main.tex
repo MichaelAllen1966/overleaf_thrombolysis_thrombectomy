@@ -79,6 +79,7 @@
 %   1 = main paper only (no supplement)
 %   2 = supplement only
 %   3 = everything (main paper + supplement)
+%   4 = title, abstract, introduction and discussion (with references)
 \newcommand{\compilemode}{1}
 
 \newif\ifincludemain
@@ -87,7 +88,8 @@
   \or \includemaintrue  \includesupplementfalse % 1: main only
   \or \includemainfalse \includesupplementtrue  % 2: supplement only
   \or \includemaintrue  \includesupplementtrue  % 3: everything
-  \else \errmessage{compilemode must be 1, 2 or 3}
+  \or \includemaintrue  \includesupplementfalse % 4: title, abstract, introduction, discussion
+  \else \errmessage{compilemode must be 1, 2, 3 or 4}
 \fi
 
 % Main paper only: exclude the supplement from typesetting but keep its
@@ -100,6 +102,11 @@
 % Supplement only: exclude the main chapters but keep their labels
 \ifnum\compilemode=2
   \includeonly{chapters/1_header,chapters/8_supplement}
+\fi
+% Title, abstract, introduction and discussion only: exclude methods, results,
+% back matter and supplement from typesetting but keep their labels
+\ifnum\compilemode=4
+  \includeonly{chapters/1_header,chapters/3_intro,chapters/6_discussion}
 \fi
 
 % Number for supplementary material

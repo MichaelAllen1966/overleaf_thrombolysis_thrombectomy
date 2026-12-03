@@ -701,76 +701,101 @@ Some observations may be made:
 
 The main paper reports treatment effects for a good outcome at discharge, defined as a discharge mRS of 0--2, or a discharge mRS no worse than the patient's pre-stroke mRS. This section gives further detail of each analysis for that outcome. Treatment groups are as defined in the main paper: thrombolysis and thrombectomy, alone or combined, each given early ($\leq$270 minutes after stroke onset) or late ($>$270 minutes).
 
+Table~\ref{tab:effects} gives the estimated effect of each treatment strategy by method, as shown in Figure~\ref{fig:effects} of the main paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimated effect of each treatment strategy on a good outcome at discharge (mRS 0--2, or no worse than before the stroke), by method. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Target trial emulation: percentage with a good outcome in treated patients and matched controls, and the difference (percentage points), with 95\% confidence intervals. S-learner: odds ratio, treated \textit{vs} untreated (the exponentiated mean of the individual log odds ratios; 95\% CI from 30 bootstrap refits of the model). Causal forest: average treatment effect in the treated, percentage points (95\% CI); 67 patients with missing data excluded. $n$: patients in each group before matching. $^{**}p<0.01$. The estimates are shown in Figure~\ref{fig:effects} of the main paper.}
+\label{tab:effects}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+ & & \multicolumn{3}{c}{Target trial emulation} & S-learner & Causal forest \\
+\cmidrule(lr){3-5}
+Treatment strategy & $n$ & Treated (\%) & Control (\%) & Difference & Odds ratio (95\% CI) & ATT, pp (95\% CI) \\
+\midrule
+Early IVT only & 27,695 & 49.0 (48.5--49.6) & 36.6 (36.1--37.2) & 12.4 (11.6--13.2)$^{**}$ & 1.90 (1.81--2.00)$^{**}$ & 13.0 (12.1--13.8)$^{**}$ \\
+Late IVT only & 1,189 & 47.3 (44.4--50.1) & 40.9 (38.1--43.7) & 6.3 (2.3--10.3)$^{**}$ & 1.51 (1.34--1.71)$^{**}$ & 8.4 (5.7--11.1)$^{**}$ \\
+Early MT only & 1,107 & 39.1 (36.1--42.0) & 21.9 (19.4--24.4) & 17.2 (13.3--21.0)$^{**}$ & 2.71 (2.36--3.11)$^{**}$ & 17.5 (14.1--20.9)$^{**}$ \\
+Late MT only & 1,876 & 33.5 (31.3--35.6) & 25.2 (23.2--27.2) & 8.3 (5.3--11.2)$^{**}$ & 1.60 (1.45--1.78)$^{**}$ & 8.5 (6.2--10.8)$^{**}$ \\
+Early IVT + early MT & 2,309 & 46.5 (44.5--48.5) & 23.0 (21.3--24.7) & 23.5 (20.8--26.2)$^{**}$ & 3.18 (2.85--3.55)$^{**}$ & 23.7 (21.3--26.2)$^{**}$ \\
+Early IVT + late MT & 2,714 & 37.2 (35.4--39.0) & 26.2 (24.6--27.9) & 11.0 (8.5--13.4)$^{**}$ & 1.83 (1.67--2.00)$^{**}$ & 12.0 (9.9--14.1)$^{**}$ \\
+Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28.1)$^{**}$ & 1.98 (1.46--2.69)$^{**}$ & 14.3 (4.4--24.2)$^{**}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \subsection{Target trial emulation}
 
-Table~\ref{tab:matching} gives the characteristics of treated patients and their matched untreated controls for each treatment group.
+Table~\ref{tab:matching} gives the characteristics of treated patients and their matched untreated controls for each treatment group, with the standardised mean difference (SMD) between them. Matching features were exactly balanced (SMD 0), except NIHSS score, which was matched in 5-point bands (SMD 0.009 to 0.033). For IVT alone, every characteristic had an absolute SMD below 0.1 (largest $-$0.059, for diabetes). Patients given MT alone, or MT after early IVT, were less likely than their matched controls to have diabetes (SMD $-$0.108 to $-$0.210) and slightly less likely to have hypertension (SMD $-$0.016 to $-$0.095). The small late IVT plus late MT group (141 treated patients) had more heart failure (SMD 0.153) and diabetes (0.192), and less hypertension ($-$0.128), than its matched controls.
 
 {\small
-\begin{longtable}[]{@{}llll@{}}
-\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis and anticoagulant use for AF; each control could be used for up to three treated patients.}\\
+\begin{longtable}[]{@{}llllr@{}}
+\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis and anticoagulant use for AF; each control could be used for up to three treated patients. SMD: standardised mean difference, the treated mean minus the untreated mean divided by the pooled standard deviation; an absolute SMD below 0.1 is usually taken to show good balance.}\\
 \toprule
-\textbf{Treatment group} & \textbf{Feature} & \textbf{Treated} & \textbf{Untreated} \\
+\textbf{Treatment group} & \textbf{Feature} & \textbf{Treated} & \textbf{Untreated} & \textbf{SMD} \\
 \midrule
 \endfirsthead
-\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued}}\\
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ continued}}\\
 \endhead
 \endlastfoot
-Early IVT only (n=27536) & Pre-stroke mRS & 1.00 (1.31) & 1.00 (1.31) \\
-& NIHSS score & 12.58 (6.11) & 12.52 (6.17) \\
-& Age & 74.28 (13.28) & 74.28 (13.28) \\
-& Congestive heart failure & 0.05 (0.23) & 0.06 (0.23) \\
-& Hypertension & 0.55 (0.50) & 0.56 (0.50) \\
-& Diabetes & 0.21 (0.41) & 0.24 (0.43) \\
-& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) \\
-& AF diagnosis & 0.21 (0.41) & 0.21 (0.41) \\
-Late IVT only (n=1183) & Pre-stroke mRS & 0.97 (1.29) & 0.97 (1.29) \\
-& NIHSS score & 11.89 (5.89) & 11.82 (5.96) \\
-& Age & 73.93 (13.22) & 73.93 (13.22) \\
-& Congestive heart failure & 0.06 (0.23) & 0.05 (0.22) \\
-& Hypertension & 0.57 (0.50) & 0.57 (0.50) \\
-& Diabetes & 0.23 (0.42) & 0.25 (0.43) \\
-& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) \\
-& AF diagnosis & 0.20 (0.40) & 0.20 (0.40) \\
-Early MT only (n=1078) & Pre-stroke mRS & 0.75 (0.89) & 0.75 (0.89) \\
-& NIHSS score & 17.75 (5.88) & 17.59 (6.13) \\
-& Age & 73.14 (12.65) & 73.14 (12.65) \\
-& Congestive heart failure & 0.11 (0.31) & 0.09 (0.29) \\
-& Hypertension & 0.54 (0.50) & 0.58 (0.49) \\
-& Diabetes & 0.17 (0.38) & 0.25 (0.43) \\
-& Anticoagulant for AF & 0.53 (0.50) & 0.53 (0.50) \\
-& AF diagnosis & 0.58 (0.49) & 0.58 (0.49) \\
-Late MT only (n=1840) & Pre-stroke mRS & 0.62 (0.84) & 0.62 (0.84) \\
-& NIHSS score & 15.89 (5.96) & 15.69 (6.17) \\
-& Age & 72.51 (13.19) & 72.51 (13.19) \\
-& Congestive heart failure & 0.07 (0.26) & 0.08 (0.27) \\
-& Hypertension & 0.53 (0.50) & 0.56 (0.50) \\
-& Diabetes & 0.18 (0.38) & 0.22 (0.42) \\
-& Anticoagulant for AF & 0.39 (0.49) & 0.39 (0.49) \\
-& AF diagnosis & 0.47 (0.50) & 0.47 (0.50) \\
-Early IVT + Early MT (n=2288) & Pre-stroke mRS & 0.42 (0.74) & 0.42 (0.74) \\
-& NIHSS score & 17.26 (5.89) & 17.10 (6.16) \\
-& Age & 69.66 (13.00) & 69.66 (13.00) \\
-& Congestive heart failure & 0.04 (0.20) & 0.04 (0.20) \\
-& Hypertension & 0.47 (0.50) & 0.51 (0.50) \\
-& Diabetes & 0.14 (0.34) & 0.22 (0.41) \\
-& Anticoagulant for AF & 0.03 (0.16) & 0.03 (0.16) \\
-& AF diagnosis & 0.23 (0.42) & 0.23 (0.42) \\
-Early IVT + Late MT (n=2688) & Pre-stroke mRS & 0.40 (0.73) & 0.40 (0.73) \\
-& NIHSS score & 16.13 (6.02) & 15.93 (6.19) \\
-& Age & 70.48 (13.45) & 70.48 (13.45) \\
-& Congestive heart failure & 0.04 (0.20) & 0.05 (0.21) \\
-& Hypertension & 0.51 (0.50) & 0.51 (0.50) \\
-& Diabetes & 0.16 (0.37) & 0.21 (0.41) \\
-& Anticoagulant for AF & 0.03 (0.17) & 0.03 (0.17) \\
-& AF diagnosis & 0.24 (0.43) & 0.24 (0.43) \\
-Late IVT + Late MT (n=141) & Pre-stroke mRS & 0.45 (0.70) & 0.45 (0.70) \\
-& NIHSS score & 15.06 (6.03) & 14.93 (6.37) \\
-& Age & 70.20 (13.50) & 70.20 (13.50) \\
-& Congestive heart failure & 0.05 (0.22) & 0.02 (0.14) \\
-& Hypertension & 0.48 (0.50) & 0.55 (0.50) \\
-& Diabetes & 0.25 (0.43) & 0.17 (0.38) \\
-& Anticoagulant for AF & 0.04 (0.20) & 0.04 (0.20) \\
-& AF diagnosis & 0.17 (0.38) & 0.17 (0.38) \\
+Early IVT only (n=27536) & Pre-stroke mRS & 1.00 (1.31) & 1.00 (1.31) & 0.000 \\
+& NIHSS score & 12.58 (6.11) & 12.52 (6.17) & 0.009 \\
+& Age & 74.28 (13.28) & 74.28 (13.28) & 0.000 \\
+& Congestive heart failure & 0.05 (0.23) & 0.06 (0.23) & $-$0.014 \\
+& Hypertension & 0.55 (0.50) & 0.56 (0.50) & $-$0.019 \\
+& Diabetes & 0.21 (0.41) & 0.24 (0.43) & $-$0.059 \\
+& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) & 0.000 \\
+& AF diagnosis & 0.21 (0.41) & 0.21 (0.41) & 0.000 \\
+Late IVT only (n=1183) & Pre-stroke mRS & 0.97 (1.29) & 0.97 (1.29) & 0.000 \\
+& NIHSS score & 11.89 (5.89) & 11.82 (5.96) & 0.011 \\
+& Age & 73.93 (13.22) & 73.93 (13.22) & 0.000 \\
+& Congestive heart failure & 0.06 (0.23) & 0.05 (0.22) & 0.030 \\
+& Hypertension & 0.57 (0.50) & 0.57 (0.50) & 0.010 \\
+& Diabetes & 0.23 (0.42) & 0.25 (0.43) & $-$0.040 \\
+& Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) & 0.000 \\
+& AF diagnosis & 0.20 (0.40) & 0.20 (0.40) & 0.000 \\
+Early MT only (n=1078) & Pre-stroke mRS & 0.75 (0.89) & 0.75 (0.89) & 0.000 \\
+& NIHSS score & 17.75 (5.88) & 17.59 (6.13) & 0.027 \\
+& Age & 73.14 (12.65) & 73.14 (12.65) & 0.000 \\
+& Congestive heart failure & 0.11 (0.31) & 0.09 (0.29) & 0.059 \\
+& Hypertension & 0.54 (0.50) & 0.58 (0.49) & $-$0.095 \\
+& Diabetes & 0.17 (0.38) & 0.25 (0.43) & $-$0.185 \\
+& Anticoagulant for AF & 0.53 (0.50) & 0.53 (0.50) & 0.000 \\
+& AF diagnosis & 0.58 (0.49) & 0.58 (0.49) & 0.000 \\
+Late MT only (n=1840) & Pre-stroke mRS & 0.62 (0.84) & 0.62 (0.84) & 0.000 \\
+& NIHSS score & 15.89 (5.96) & 15.69 (6.17) & 0.033 \\
+& Age & 72.51 (13.19) & 72.51 (13.19) & 0.000 \\
+& Congestive heart failure & 0.07 (0.26) & 0.08 (0.27) & $-$0.028 \\
+& Hypertension & 0.53 (0.50) & 0.56 (0.50) & $-$0.058 \\
+& Diabetes & 0.18 (0.38) & 0.22 (0.42) & $-$0.108 \\
+& Anticoagulant for AF & 0.39 (0.49) & 0.39 (0.49) & 0.000 \\
+& AF diagnosis & 0.47 (0.50) & 0.47 (0.50) & 0.000 \\
+Early IVT + Early MT (n=2288) & Pre-stroke mRS & 0.42 (0.74) & 0.42 (0.74) & 0.000 \\
+& NIHSS score & 17.26 (5.89) & 17.10 (6.16) & 0.027 \\
+& Age & 69.66 (13.00) & 69.66 (13.00) & 0.000 \\
+& Congestive heart failure & 0.04 (0.20) & 0.04 (0.20) & 0.000 \\
+& Hypertension & 0.47 (0.50) & 0.51 (0.50) & $-$0.086 \\
+& Diabetes & 0.14 (0.34) & 0.22 (0.41) & $-$0.210 \\
+& Anticoagulant for AF & 0.03 (0.16) & 0.03 (0.16) & 0.000 \\
+& AF diagnosis & 0.23 (0.42) & 0.23 (0.42) & 0.000 \\
+Early IVT + Late MT (n=2688) & Pre-stroke mRS & 0.40 (0.73) & 0.40 (0.73) & 0.000 \\
+& NIHSS score & 16.13 (6.02) & 15.93 (6.19) & 0.032 \\
+& Age & 70.48 (13.45) & 70.48 (13.45) & 0.000 \\
+& Congestive heart failure & 0.04 (0.20) & 0.05 (0.21) & $-$0.034 \\
+& Hypertension & 0.51 (0.50) & 0.51 (0.50) & $-$0.016 \\
+& Diabetes & 0.16 (0.37) & 0.21 (0.41) & $-$0.126 \\
+& Anticoagulant for AF & 0.03 (0.17) & 0.03 (0.17) & 0.000 \\
+& AF diagnosis & 0.24 (0.43) & 0.24 (0.43) & 0.000 \\
+Late IVT + Late MT (n=141) & Pre-stroke mRS & 0.45 (0.70) & 0.45 (0.70) & 0.000 \\
+& NIHSS score & 15.06 (6.03) & 14.93 (6.37) & 0.022 \\
+& Age & 70.20 (13.50) & 70.20 (13.50) & 0.000 \\
+& Congestive heart failure & 0.05 (0.22) & 0.02 (0.14) & 0.153 \\
+& Hypertension & 0.48 (0.50) & 0.55 (0.50) & $-$0.128 \\
+& Diabetes & 0.25 (0.43) & 0.17 (0.38) & 0.192 \\
+& Anticoagulant for AF & 0.04 (0.20) & 0.04 (0.20) & 0.000 \\
+& AF diagnosis & 0.17 (0.38) & 0.17 (0.38) & 0.000 \\
 \bottomrule
 \label{tab:matching}
 \end{longtable}
@@ -1075,7 +1100,7 @@ Late IVT + late MT & 218 & 17 & $-$0.51 ($-$1.32 to 0.30) & 0.89 \\
 
 \subsubsection{Comparison with target trial emulation}
 
-The causal forest ATT and the matched target trial emulation estimate the same quantity, the effect in the treated, by different methods (main paper, Table 1). They agreed closely for every strategy (differences, causal forest minus target trial emulation: early IVT alone $+$0.6, late IVT alone $+$2.1, early MT alone $+$0.4, late MT alone $+$0.3, early combined treatment $+$0.2, early IVT with late MT $+$1.0, late combined treatment $-$2.7 percentage points). When the causal forest was additionally adjusted for onset-to-scan time, its estimates for the strategies that included early treatment fell below those from matching (Section~\ref{sec:sens_cf}).
+The causal forest ATT and the matched target trial emulation estimate the same quantity, the effect in the treated, by different methods (main paper, Figure~\ref{fig:effects}; Table~\ref{tab:effects}). They agreed closely for every strategy (differences, causal forest minus target trial emulation: early IVT alone $+$0.6, late IVT alone $+$2.1, early MT alone $+$0.4, late MT alone $+$0.3, early combined treatment $+$0.2, early IVT with late MT $+$1.0, late combined treatment $-$2.7 percentage points). When the causal forest was additionally adjusted for onset-to-scan time, its estimates for the strategies that included early treatment fell below those from matching (Section~\ref{sec:sens_cf}).
 
 % ====================================================================================
 
@@ -1518,7 +1543,7 @@ Late IVT + late MT & 17.0 & $-$1.4 & 22.0 & 5.7 & 12.9 & 2.6 & 14.8 & 8.2 & 14.3
 
 \section{Extended discussion}\label{sec:supp_discussion}
 
-This section gives a fuller comparison of our results with the published evidence, summarised in the Discussion of the main paper. Estimates for each treatment strategy are given in Table~\ref{tab:effects} of the main paper.
+This section gives a fuller comparison of our results with the published evidence, summarised in the Discussion of the main paper. Estimates for each treatment strategy are shown in Figure~\ref{fig:effects} of the main paper and given in Table~\ref{tab:effects}.
 
 \subsection{Background}\label{sec:supp_background}
 
@@ -1681,7 +1706,7 @@ Item & Requirement & Where reported, or comment & Status \\
 10 & Length of follow-up and reasons it ended, by strategy & Table~\ref{tab:observed_outcomes} (length of stay and in-hospital deaths; follow-up ended at discharge or in-hospital death). & \stok \\
 11 & Missing data, all variables, by strategy & Table~\ref{tab:full_group_stats} (missing values for every model feature; only NIHSS was missing, in 67 patients). & \stok \\
 12 & Outcome frequency by strategy & Table~\ref{tab:observed_outcomes} (number and percentage with a good outcome). & \stok \\
-13 & Effect estimates with precision; absolute and relative & Absolute (percentage points) and relative (odds ratio) effects with 95\% confidence intervals from 30 bootstrap refits: Table~\ref{tab:sl_bootstrap}; Main: Table~\ref{tab:effects}. & \stok \\
+13 & Effect estimates with precision; absolute and relative & Absolute (percentage points) and relative (odds ratio) effects with 95\% confidence intervals from 30 bootstrap refits: Tables~\ref{tab:effects} and~\ref{tab:sl_bootstrap}; Main: Figure~\ref{fig:effects}. & \stok \\
 14 & Results of all sensitivity analyses & Section~\ref{sec:sens_sl}; Tables~\ref{tab:sens_sl_prob}, \ref{tab:sens_sl_logodds}, \ref{tab:evalues}, \ref{tab:sensemakr_rv} and~\ref{tab:sensemakr_bounds}. & \stok \\
 15 & Interpretation & Main: Discussion; Section~\ref{sec:supp_discussion}. & \stok \\
 16 & Limitations, including emulation versus target trial and assumptions & Main: Discussion, Strengths and limitations; Section~\ref{sec:supp_limitations}. & \stok \\
@@ -1765,7 +1790,7 @@ Item & Requirement & Where reported, or comment & Status \\
 10 & Length of follow-up and reasons it ended, by strategy & Table~\ref{tab:observed_outcomes}. & \stok \\
 11 & Missing data, all variables, by strategy & Table~\ref{tab:full_group_stats} (missing values for every model feature) and Figure~\ref{fig:flow_cf}; the 67 excluded patients all lacked NIHSS. & \stok \\
 12 & Outcome frequency by strategy & Table~\ref{tab:observed_outcomes}. & \stok \\
-13 & Effect estimates with precision; absolute and relative & Absolute ATT with 95\% confidence intervals: Main: Table~\ref{tab:effects}; Figure~\ref{fig:causal_forest_benefit}. Relative: risk ratios with 95\% confidence intervals (Table~\ref{tab:cf_relative}). Subgroup effects are descriptive, without confidence intervals (Section~\ref{sec:cf_heterogeneity}). & \stok \\
+13 & Effect estimates with precision; absolute and relative & Absolute ATT with 95\% confidence intervals: Main: Figure~\ref{fig:effects}; Table~\ref{tab:effects}; Figure~\ref{fig:causal_forest_benefit}. Relative: risk ratios with 95\% confidence intervals (Table~\ref{tab:cf_relative}). Subgroup effects are descriptive, without confidence intervals (Section~\ref{sec:cf_heterogeneity}). & \stok \\
 14 & Results of all sensitivity analyses & Section~\ref{sec:sens_cf}; Tables~\ref{tab:sens_cf}, \ref{tab:evalues}, \ref{tab:sensemakr_rv} and~\ref{tab:sensemakr_bounds}. & \stok \\
 15--21 & Interpretation; limitations; ethics; protocol; data and code; funding; conflicts of interest & As for the S-learner. Limitations specific to this method (whether to adjust for onset-to-scan time) are discussed in Main: Discussion, Agreement between methods. & \stok \\
 \addlinespace

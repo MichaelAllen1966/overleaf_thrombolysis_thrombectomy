@@ -74,13 +74,54 @@
 %TC:group table 0 1
 %TC:group tabular 1 
 
-%%%%%%%% Compile mode %%%%%%%%
+
+% \includepart{file} works like \include, including with \includeonly (parts
+% left out keep their labels, citations and counters), but does not start a new
+% page, so the main-paper sections follow on directly. Each part writes its
+% labels to its own file.aux through its own output stream.
+\makeatletter
+\newcommand{\includepart}[1]{%
+  \if@filesw\immediate\write\@mainaux{\string\@input{#1.aux}}\fi
+  \@tempswatrue
+  \if@partsw
+    \@tempswafalse
+    \edef\reserved@b{\detokenize{#1}}%
+    \@for\reserved@a:=\@partlist\do{%
+      \edef\reserved@a{\detokenize\expandafter{\reserved@a}}%
+      \ifx\reserved@a\reserved@b\@tempswatrue\fi}%
+  \fi
+  \if@tempswa
+    \let\ip@savedauxout\@auxout
+    \let\ip@savedpartaux\@partaux
+    \expandafter\newwrite\csname ip@aux@#1\endcsname
+    \expandafter\let\expandafter\@partaux\csname ip@aux@#1\endcsname
+    \let\@auxout\@partaux
+    \if@filesw
+      \immediate\openout\@partaux "#1.aux"
+      \immediate\write\@partaux{\relax}%
+    \fi
+    \input{#1}%
+    \@writeckpt{#1}%
+    % Close the file only after the last page, so labels in figures that float
+    % beyond the end of the part are still written to it
+    \if@filesw
+      \edef\ip@close{\noexpand\AddToHook{enddocument/afterlastpage}{\immediate\closeout\the\@partaux\relax}}%
+      \ip@close
+    \fi
+    \let\@auxout\ip@savedauxout
+    \let\@partaux\ip@savedpartaux
+  \else
+    \@nameuse{cp@#1}%
+  \fi}
+\makeatother
+
+%%%%%%% Compile mode %%%%%%%%
 % Choose what to compile by setting \compilemode:
 %   1 = main paper only (no supplement)
 %   2 = supplement only
 %   3 = everything (main paper + supplement)
 %   4 = title, abstract, introduction and discussion (with references)
-\newcommand{\compilemode}{1}
+\newcommand{\compilemode}{3}
 
 \newif\ifincludemain
 \newif\ifincludesupplement
@@ -134,18 +175,18 @@
 %TC:endignore
 
 %%%%%%%% Main paper
-% The main chapters are always \include'd. In supplement-only mode (2) they are
+% The main chapters are always \include'd (with \includepart, so no page breaks). In supplement-only mode (2) they are
 % excluded by \includeonly, so they are not typeset, but their .aux files are
 % still read and references from the supplement to the main paper still work.
 \ifincludemain
 \newpage
 \fi
 
-\include{chapters/3_intro}
-\include{chapters/4_methods}
-\include{chapters/5_results}
-\include{chapters/6_discussion}
-\include{chapters/7_additional}
+\includepart{chapters/3_intro}
+\includepart{chapters/4_methods}
+\includepart{chapters/5_results}
+\includepart{chapters/6_discussion}
+\includepart{chapters/7_additional}
 
 \ifincludemain
 %\section{References}

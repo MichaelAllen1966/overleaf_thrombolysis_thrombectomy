@@ -81,7 +81,7 @@ We applied three causal inference methods, each resting on different assumptions
 
 Target trial emulation applies the design of a randomised trial (eligibility criteria, treatment strategies, start of follow-up and outcome) to observational data, so that the analysis mirrors the trial that would ideally have been run \citesupp{hernan2016}. Matching stands in for randomisation by pairing each treated patient with an untreated patient who has similar measured characteristics, so that, provided there is no important unmeasured confounding, differences in outcome between the matched groups can be attributed to treatment.
 
-For each treatment group, we matched every treated patient to an untreated patient \citesupp{stuart2010matching} on the features found to significantly affect outcome or the probability of receiving IVT or MT: prior disability, age group (5-year bands), stroke severity band (NIHSS 0--4, 5--9, 10--14, \textit{et seq.}), atrial fibrillation (AF) diagnosis, and anticoagulant use for AF. Matching was with replacement, but each untreated patient could serve as a control for at most three treated patients ($k=3$), so that no individual control carried undue weight in the comparison. Treated patients without a match (at most 2.6\% of any treatment group) were excluded to ensure common support between treated and control groups \citesupp{greifer2021matching}. The proportion of patients with a good outcome was then compared between treated patients and their matched controls.
+For each treatment group, we matched every treated patient to an untreated patient \citesupp{stuart2010matching} on the features found to significantly affect outcome or the probability of receiving IVT or MT: prior disability, age group (5-year bands), stroke severity band (NIHSS 0--4, 5--9, 10--14, \textit{et seq.}), atrial fibrillation (AF) diagnosis, anticoagulant use for AF, and diabetes. Matching was with replacement, but each untreated patient could serve as a control for at most three treated patients ($k=3$), so that no individual control carried undue weight in the comparison. Treated patients without a match (at most 3.4\% of any treatment group) were excluded to ensure common support between treated and control groups \citesupp{greifer2021matching}. The proportion of patients with a good outcome was then compared between treated patients and their matched controls.
 
 \subsubsection{Explainable S-learner}\label{sec:supp_sl_methods}
 
@@ -145,10 +145,10 @@ Treatment strategy boundaries: IVT at exactly 270 minutes counts as early, and M
 \subsection{Protocol A: target trial emulation by matching}
 
 \begin{itemize}
-\item \textbf{Matching.} For each strategy separately, each treated patient is exactly matched 1:1 to an untreated patient with the same pre-stroke mRS, NIHSS band (0--4, 5--9, 10--14, \textit{et seq.}), age band (5 years), anticoagulant use for AF and AF diagnosis. Where several untreated patients match, one is chosen at random (fixed seed, 42). Each untreated patient may be used up to three times within a strategy, and in more than one strategy. Treated patients without a match are excluded, and the percentage matched is reported.
+\item \textbf{Matching.} For each strategy separately, each treated patient is exactly matched 1:1 to an untreated patient with the same pre-stroke mRS, NIHSS band (0--4, 5--9, 10--14, \textit{et seq.}), age band (5 years), anticoagulant use for AF, AF diagnosis and diabetes. Where several untreated patients match, one is chosen at random (fixed seed, 42). Each untreated patient may be used up to three times within a strategy, and in more than one strategy. Treated patients without a match are excluded, and the percentage matched is reported.
 \item \textbf{Balance.} Standardised mean differences between matched treated and untreated patients for all baseline characteristics; an absolute value below 0.1 is taken to indicate good balance.
 \item \textbf{Primary analysis.} Proportion with a good outcome in each arm with a 95\% confidence interval, and the difference (treated minus untreated) with a 95\% confidence interval and $p$-value from the pooled-variance two-sample $t$-test. The same comparison is made for discharge mRS and length of stay.
-\item \textbf{Sensitivity analyses.} Cluster-robust confidence intervals (clustered on the control patient); control reuse limited to once, or up to five times, or unlimited; matching on exact NIHSS; additional matching on congestive heart failure, hypertension and diabetes; additional matching on LVO; early/late cut-off of 240 or 300 minutes; all stroke teams, or teams with at least 20 patients given MT; inclusion of patients with perfusion imaging; outcome definitions mRS 0--2 only, mRS 0--1 or no worse than before the stroke, and mRS 0--3 or no worse than before the stroke; 20 random matching seeds; E-values; and sensemakr (added later).
+\item \textbf{Sensitivity analyses.} Cluster-robust confidence intervals (clustered on the control patient); control reuse limited to once, or up to five times, or unlimited; matching on exact NIHSS; additional matching on congestive heart failure and hypertension; additional matching on LVO; early/late cut-off of 240 or 300 minutes; all stroke teams, or teams with at least 20 patients given MT; inclusion of patients with perfusion imaging; outcome definitions mRS 0--2 only, mRS 0--1 or no worse than before the stroke, and mRS 0--3 or no worse than before the stroke; 20 random matching seeds; E-values; and sensemakr (added later).
 \end{itemize}
 
 \subsection{Protocol B: S-learner}\label{sec:protocol_sl}
@@ -714,13 +714,13 @@ Table~\ref{tab:effects} gives the estimated effect of each treatment strategy by
 \cmidrule(lr){3-5}
 Treatment strategy & $n$ & Treated (\%) & Control (\%) & Difference & Odds ratio (95\% CI) & ATT, pp (95\% CI) \\
 \midrule
-Early IVT only & 27,695 & 49.0 (48.5--49.6) & 36.6 (36.1--37.2) & 12.4 (11.6--13.2)$^{**}$ & 1.90 (1.81--2.00)$^{**}$ & 13.0 (12.1--13.8)$^{**}$ \\
-Late IVT only & 1,189 & 47.3 (44.4--50.1) & 40.9 (38.1--43.7) & 6.3 (2.3--10.3)$^{**}$ & 1.51 (1.34--1.71)$^{**}$ & 8.4 (5.7--11.1)$^{**}$ \\
-Early MT only & 1,107 & 39.1 (36.1--42.0) & 21.9 (19.4--24.4) & 17.2 (13.3--21.0)$^{**}$ & 2.71 (2.36--3.11)$^{**}$ & 17.5 (14.1--20.9)$^{**}$ \\
-Late MT only & 1,876 & 33.5 (31.3--35.6) & 25.2 (23.2--27.2) & 8.3 (5.3--11.2)$^{**}$ & 1.60 (1.45--1.78)$^{**}$ & 8.5 (6.2--10.8)$^{**}$ \\
-Early IVT + early MT & 2,309 & 46.5 (44.5--48.5) & 23.0 (21.3--24.7) & 23.5 (20.8--26.2)$^{**}$ & 3.18 (2.85--3.55)$^{**}$ & 23.7 (21.3--26.2)$^{**}$ \\
-Early IVT + late MT & 2,714 & 37.2 (35.4--39.0) & 26.2 (24.6--27.9) & 11.0 (8.5--13.4)$^{**}$ & 1.83 (1.67--2.00)$^{**}$ & 12.0 (9.9--14.1)$^{**}$ \\
-Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28.1)$^{**}$ & 1.98 (1.46--2.69)$^{**}$ & 14.3 (4.4--24.2)$^{**}$ \\
+Early IVT only & 27,695 & 49.1 (48.5--49.7) & 37.0 (36.4--37.5) & 12.1 (11.3--12.9)$^{**}$ & 1.90 (1.81--2.00)$^{**}$ & 13.0 (12.1--13.8)$^{**}$ \\
+Late IVT only & 1,189 & 47.2 (44.4--50.1) & 40.2 (37.4--43.0) & 7.0 (3.0--11.0)$^{**}$ & 1.51 (1.34--1.71)$^{**}$ & 8.4 (5.7--11.1)$^{**}$ \\
+Early MT only & 1,107 & 39.0 (36.1--41.9) & 22.5 (19.9--25.0) & 16.6 (12.7--20.4)$^{**}$ & 2.71 (2.36--3.11)$^{**}$ & 17.5 (14.1--20.9)$^{**}$ \\
+Late MT only & 1,876 & 33.6 (31.4--35.8) & 28.5 (26.4--30.6) & 5.1 (2.1--8.1)$^{**}$ & 1.60 (1.45--1.78)$^{**}$ & 8.5 (6.2--10.8)$^{**}$ \\
+Early IVT + early MT & 2,309 & 46.7 (44.6--48.7) & 24.8 (23.0--26.6) & 21.9 (19.2--24.6)$^{**}$ & 3.18 (2.85--3.55)$^{**}$ & 23.7 (21.3--26.2)$^{**}$ \\
+Early IVT + late MT & 2,714 & 37.3 (35.5--39.1) & 28.9 (27.2--30.7) & 8.3 (5.8--10.9)$^{**}$ & 1.83 (1.67--2.00)$^{**}$ & 12.0 (9.9--14.1)$^{**}$ \\
+Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.7 (20.2--35.1) & 16.3 (5.2--27.4)$^{**}$ & 1.98 (1.46--2.69)$^{**}$ & 14.3 (4.4--24.2)$^{**}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -728,11 +728,11 @@ Late IVT + late MT & 141 & 44.0 (35.7--52.3) & 27.0 (19.5--34.4) & 17.0 (5.9--28
 
 \subsection{Target trial emulation}
 
-Table~\ref{tab:matching} gives the characteristics of treated patients and their matched untreated controls for each treatment group, with the standardised mean difference (SMD) between them. Matching features were exactly balanced (SMD 0), except NIHSS score, which was matched in 5-point bands (SMD 0.009 to 0.033). For IVT alone, every characteristic had an absolute SMD below 0.1 (largest $-$0.059, for diabetes). Patients given MT alone, or MT after early IVT, were less likely than their matched controls to have diabetes (SMD $-$0.108 to $-$0.210) and slightly less likely to have hypertension (SMD $-$0.016 to $-$0.095). The small late IVT plus late MT group (141 treated patients) had more heart failure (SMD 0.153) and diabetes (0.192), and less hypertension ($-$0.128), than its matched controls.
+Table~\ref{tab:matching} gives the characteristics of treated patients and their matched untreated controls for each treatment group, with the standardised mean difference (SMD) between them. Matching features, including diabetes, were exactly balanced (SMD 0), except NIHSS score, which was matched in 5-point bands (SMD 0.000 to 0.044). For IVT alone, every characteristic had an absolute SMD below 0.1 (largest 0.069, for heart failure with late IVT). Heart failure and hypertension, which were not matched, also had absolute SMDs below 0.1 in the MT-based groups (largest 0.079 and $-$0.073, with early MT alone), except in the small late IVT plus late MT group (141 treated patients), which had more heart failure (SMD 0.110) and less hypertension ($-$0.170) than its matched controls.
 
 {\small
 \begin{longtable}[]{@{}llllr@{}}
-\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis and anticoagulant use for AF; each control could be used for up to three treated patients. SMD: standardised mean difference, the treated mean minus the untreated mean divided by the pooled standard deviation; an absolute SMD below 0.1 is usually taken to show good balance.}\\
+\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis, anticoagulant use for AF and diabetes; each control could be used for up to three treated patients. SMD: standardised mean difference, the treated mean minus the untreated mean divided by the pooled standard deviation; an absolute SMD below 0.1 is usually taken to show good balance.}\\
 \toprule
 \textbf{Treatment group} & \textbf{Feature} & \textbf{Treated} & \textbf{Untreated} & \textbf{SMD} \\
 \midrule
@@ -740,60 +740,60 @@ Table~\ref{tab:matching} gives the characteristics of treated patients and their
 \multicolumn{5}{@{}l}{\textit{Table \thetable\ continued}}\\
 \endhead
 \endlastfoot
-Early IVT only (n=27536) & Pre-stroke mRS & 1.00 (1.31) & 1.00 (1.31) & 0.000 \\
-& NIHSS score & 12.58 (6.11) & 12.52 (6.17) & 0.009 \\
-& Age & 74.28 (13.28) & 74.28 (13.28) & 0.000 \\
-& Congestive heart failure & 0.05 (0.23) & 0.06 (0.23) & $-$0.014 \\
-& Hypertension & 0.55 (0.50) & 0.56 (0.50) & $-$0.019 \\
-& Diabetes & 0.21 (0.41) & 0.24 (0.43) & $-$0.059 \\
+Early IVT only (n=27412) & Pre-stroke mRS & 1.00 (1.31) & 1.00 (1.31) & 0.000 \\
+& NIHSS score & 12.54 (6.07) & 12.50 (6.12) & 0.006 \\
+& Age & 74.32 (13.26) & 74.32 (13.26) & 0.000 \\
+& Congestive heart failure & 0.05 (0.23) & 0.05 (0.23) & 0.001 \\
+& Hypertension & 0.55 (0.50) & 0.55 (0.50) & $-$0.010 \\
+& Diabetes & 0.21 (0.41) & 0.21 (0.41) & 0.000 \\
 & Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) & 0.000 \\
 & AF diagnosis & 0.21 (0.41) & 0.21 (0.41) & 0.000 \\
-Late IVT only (n=1183) & Pre-stroke mRS & 0.97 (1.29) & 0.97 (1.29) & 0.000 \\
-& NIHSS score & 11.89 (5.89) & 11.82 (5.96) & 0.011 \\
-& Age & 73.93 (13.22) & 73.93 (13.22) & 0.000 \\
-& Congestive heart failure & 0.06 (0.23) & 0.05 (0.22) & 0.030 \\
-& Hypertension & 0.57 (0.50) & 0.57 (0.50) & 0.010 \\
-& Diabetes & 0.23 (0.42) & 0.25 (0.43) & $-$0.040 \\
+Late IVT only (n=1180) & Pre-stroke mRS & 0.97 (1.29) & 0.97 (1.29) & 0.000 \\
+& NIHSS score & 11.88 (5.88) & 11.88 (5.97) & 0.000 \\
+& Age & 74.00 (13.17) & 74.00 (13.17) & 0.000 \\
+& Congestive heart failure & 0.06 (0.23) & 0.04 (0.20) & 0.069 \\
+& Hypertension & 0.57 (0.50) & 0.56 (0.50) & 0.014 \\
+& Diabetes & 0.23 (0.42) & 0.23 (0.42) & 0.000 \\
 & Anticoagulant for AF & 0.03 (0.18) & 0.03 (0.18) & 0.000 \\
-& AF diagnosis & 0.20 (0.40) & 0.20 (0.40) & 0.000 \\
-Early MT only (n=1078) & Pre-stroke mRS & 0.75 (0.89) & 0.75 (0.89) & 0.000 \\
-& NIHSS score & 17.75 (5.88) & 17.59 (6.13) & 0.027 \\
-& Age & 73.14 (12.65) & 73.14 (12.65) & 0.000 \\
-& Congestive heart failure & 0.11 (0.31) & 0.09 (0.29) & 0.059 \\
-& Hypertension & 0.54 (0.50) & 0.58 (0.49) & $-$0.095 \\
-& Diabetes & 0.17 (0.38) & 0.25 (0.43) & $-$0.185 \\
-& Anticoagulant for AF & 0.53 (0.50) & 0.53 (0.50) & 0.000 \\
+& AF diagnosis & 0.19 (0.40) & 0.19 (0.40) & 0.000 \\
+Early MT only (n=1069) & Pre-stroke mRS & 0.75 (0.89) & 0.75 (0.89) & 0.000 \\
+& NIHSS score & 17.71 (5.87) & 17.45 (5.97) & 0.044 \\
+& Age & 73.24 (12.61) & 73.24 (12.61) & 0.000 \\
+& Congestive heart failure & 0.11 (0.31) & 0.09 (0.28) & 0.079 \\
+& Hypertension & 0.53 (0.50) & 0.57 (0.50) & $-$0.073 \\
+& Diabetes & 0.17 (0.37) & 0.17 (0.37) & 0.000 \\
+& Anticoagulant for AF & 0.52 (0.50) & 0.52 (0.50) & 0.000 \\
 & AF diagnosis & 0.58 (0.49) & 0.58 (0.49) & 0.000 \\
-Late MT only (n=1840) & Pre-stroke mRS & 0.62 (0.84) & 0.62 (0.84) & 0.000 \\
-& NIHSS score & 15.89 (5.96) & 15.69 (6.17) & 0.033 \\
-& Age & 72.51 (13.19) & 72.51 (13.19) & 0.000 \\
-& Congestive heart failure & 0.07 (0.26) & 0.08 (0.27) & $-$0.028 \\
-& Hypertension & 0.53 (0.50) & 0.56 (0.50) & $-$0.058 \\
-& Diabetes & 0.18 (0.38) & 0.22 (0.42) & $-$0.108 \\
+Late MT only (n=1825) & Pre-stroke mRS & 0.61 (0.84) & 0.61 (0.84) & 0.000 \\
+& NIHSS score & 15.83 (5.93) & 15.63 (6.11) & 0.034 \\
+& Age & 72.58 (13.20) & 72.58 (13.20) & 0.000 \\
+& Congestive heart failure & 0.08 (0.26) & 0.08 (0.27) & $-$0.020 \\
+& Hypertension & 0.53 (0.50) & 0.55 (0.50) & $-$0.041 \\
+& Diabetes & 0.17 (0.38) & 0.17 (0.38) & 0.000 \\
 & Anticoagulant for AF & 0.39 (0.49) & 0.39 (0.49) & 0.000 \\
 & AF diagnosis & 0.47 (0.50) & 0.47 (0.50) & 0.000 \\
-Early IVT + Early MT (n=2288) & Pre-stroke mRS & 0.42 (0.74) & 0.42 (0.74) & 0.000 \\
-& NIHSS score & 17.26 (5.89) & 17.10 (6.16) & 0.027 \\
-& Age & 69.66 (13.00) & 69.66 (13.00) & 0.000 \\
-& Congestive heart failure & 0.04 (0.20) & 0.04 (0.20) & 0.000 \\
-& Hypertension & 0.47 (0.50) & 0.51 (0.50) & $-$0.086 \\
-& Diabetes & 0.14 (0.34) & 0.22 (0.41) & $-$0.210 \\
+Early IVT + Early MT (n=2277) & Pre-stroke mRS & 0.42 (0.74) & 0.42 (0.74) & 0.000 \\
+& NIHSS score & 17.21 (5.86) & 17.03 (6.07) & 0.030 \\
+& Age & 69.67 (13.00) & 69.67 (13.00) & 0.000 \\
+& Congestive heart failure & 0.04 (0.20) & 0.04 (0.20) & $-$0.002 \\
+& Hypertension & 0.47 (0.50) & 0.48 (0.50) & $-$0.034 \\
+& Diabetes & 0.13 (0.34) & 0.13 (0.34) & 0.000 \\
 & Anticoagulant for AF & 0.03 (0.16) & 0.03 (0.16) & 0.000 \\
-& AF diagnosis & 0.23 (0.42) & 0.23 (0.42) & 0.000 \\
-Early IVT + Late MT (n=2688) & Pre-stroke mRS & 0.40 (0.73) & 0.40 (0.73) & 0.000 \\
-& NIHSS score & 16.13 (6.02) & 15.93 (6.19) & 0.032 \\
-& Age & 70.48 (13.45) & 70.48 (13.45) & 0.000 \\
-& Congestive heart failure & 0.04 (0.20) & 0.05 (0.21) & $-$0.034 \\
-& Hypertension & 0.51 (0.50) & 0.51 (0.50) & $-$0.016 \\
-& Diabetes & 0.16 (0.37) & 0.21 (0.41) & $-$0.126 \\
+& AF diagnosis & 0.22 (0.42) & 0.22 (0.42) & 0.000 \\
+Early IVT + Late MT (n=2674) & Pre-stroke mRS & 0.40 (0.72) & 0.40 (0.72) & 0.000 \\
+& NIHSS score & 16.08 (5.98) & 15.93 (6.18) & 0.023 \\
+& Age & 70.50 (13.45) & 70.50 (13.45) & 0.000 \\
+& Congestive heart failure & 0.04 (0.20) & 0.05 (0.21) & $-$0.022 \\
+& Hypertension & 0.51 (0.50) & 0.49 (0.50) & 0.029 \\
+& Diabetes & 0.16 (0.37) & 0.16 (0.37) & 0.000 \\
 & Anticoagulant for AF & 0.03 (0.17) & 0.03 (0.17) & 0.000 \\
 & AF diagnosis & 0.24 (0.43) & 0.24 (0.43) & 0.000 \\
 Late IVT + Late MT (n=141) & Pre-stroke mRS & 0.45 (0.70) & 0.45 (0.70) & 0.000 \\
-& NIHSS score & 15.06 (6.03) & 14.93 (6.37) & 0.022 \\
+& NIHSS score & 15.06 (6.03) & 14.99 (6.57) & 0.012 \\
 & Age & 70.20 (13.50) & 70.20 (13.50) & 0.000 \\
-& Congestive heart failure & 0.05 (0.22) & 0.02 (0.14) & 0.153 \\
-& Hypertension & 0.48 (0.50) & 0.55 (0.50) & $-$0.128 \\
-& Diabetes & 0.25 (0.43) & 0.17 (0.38) & 0.192 \\
+& Congestive heart failure & 0.05 (0.22) & 0.03 (0.17) & 0.110 \\
+& Hypertension & 0.48 (0.50) & 0.57 (0.50) & $-$0.170 \\
+& Diabetes & 0.25 (0.43) & 0.25 (0.43) & 0.000 \\
 & Anticoagulant for AF & 0.04 (0.20) & 0.04 (0.20) & 0.000 \\
 & AF diagnosis & 0.17 (0.38) & 0.17 (0.38) & 0.000 \\
 \bottomrule
@@ -1100,7 +1100,7 @@ Late IVT + late MT & 218 & 17 & $-$0.51 ($-$1.32 to 0.30) & 0.89 \\
 
 \subsubsection{Comparison with target trial emulation}
 
-The causal forest ATT and the matched target trial emulation estimate the same quantity, the effect in the treated, by different methods (main paper, Figure~\ref{fig:effects}; Table~\ref{tab:effects}). They agreed closely for every strategy (differences, causal forest minus target trial emulation: early IVT alone $+$0.6, late IVT alone $+$2.1, early MT alone $+$0.4, late MT alone $+$0.3, early combined treatment $+$0.2, early IVT with late MT $+$1.0, late combined treatment $-$2.7 percentage points). When the causal forest was additionally adjusted for onset-to-scan time, its estimates for the strategies that included early treatment fell below those from matching (Section~\ref{sec:sens_cf}).
+The causal forest ATT and the matched target trial emulation estimate the same quantity, the effect in the treated, by different methods (main paper, Figure~\ref{fig:effects}; Table~\ref{tab:effects}). They agreed to within 3.7 percentage points for every strategy (differences, causal forest minus target trial emulation: early IVT alone $+$0.9, late IVT alone $+$1.4, early MT alone $+$0.9, late MT alone $+$3.4, early combined treatment $+$1.8, early IVT with late MT $+$3.7, late combined treatment $-$2.0 percentage points). When the causal forest was additionally adjusted for onset-to-scan time, its estimates for the strategies that included early treatment fell below those from matching (Section~\ref{sec:sens_cf}).
 
 % ====================================================================================
 
@@ -1135,7 +1135,7 @@ Category & Analysis & Reason \\
 Inference & Cluster-robust confidence interval (clustered on the control patient) & The primary interval treats treated and control groups as independent, ignoring pairing and the reuse of controls. \\
 Matching & Each control used once only ($k=1$), up to 5 times ($k=5$), or without limit & Tests the choice of $k=3$. \\
 Matching & Match on exact NIHSS instead of 5-point band & Tests residual confounding by stroke severity within bands. \\
-Matching & Also match on congestive heart failure, hypertension and diabetes & Tests confounding by comorbidities that are not matched in the primary analysis. \\
+Matching & Also match on congestive heart failure and hypertension & Tests confounding by comorbidities that are not matched in the primary analysis (diabetes is matched). \\
 Matching & Also match on LVO & Almost all patients having MT have an LVO; untreated controls may not. \\
 Matching & 20 different random seeds & The control is picked at random within the matching stratum. \\
 Treatment timing & Early/late cut-off of 240 or 300 minutes & Tests the 270-minute cut-off. \\
@@ -1147,7 +1147,7 @@ Unmeasured confounding & E-values & Strength of unmeasured confounding needed to
 \end{tabular}
 \end{table}
 
-Confidence intervals that allowed for the matching were almost identical to the primary intervals, so ignoring the pairing and reuse of controls made little practical difference. Changing the number of times a control could be reused changed the estimates by about 1 percentage point or less; with each control used only once, only 75\% of early IVT patients could be matched, so that row describes a different set of patients. Matching on exact NIHSS changed estimates by up to 2.4 percentage points, with no consistent direction. Additionally matching on comorbidities gave the largest falls, all in MT-based strategies: early MT alone fell from 17.2 to 12.6, late MT alone from 8.3 to 4.5 and early IVT with late MT from 11.0 to 8.3 percentage points, while the estimates for IVT alone and early combined treatment hardly changed. This is consistent with the remaining imbalance in diabetes after primary matching, which was more common in matched controls than in MT patients (standardised mean difference $-$0.11 to $-$0.21). Additionally matching on LVO was possible for only 19--39\% of treated patients, because few untreated patients had a matching LVO record; among those who could be matched, the MT-based strategies showed much larger effects (late MT alone 17.0, early IVT with late MT 21.1, early combined treatment 30.9 percentage points), consistent with untreated patients with an LVO doing badly, so the primary analysis may underestimate the benefit of MT. This matched subset is small and selected, however. Changing the early/late cut-off or the cohort restrictions changed the size of some effects, mostly by 3 percentage points or less, but not their direction. Dropping the 'no worse than before the stroke' criterion made little difference; the stricter mRS 0--1 outcome roughly halved the differences for the MT-based strategies, and the looser mRS 0--3 outcome increased most differences slightly.
+Confidence intervals that allowed for the matching were almost identical to the primary intervals, so ignoring the pairing and reuse of controls made little practical difference. Changing the number of times a control could be reused changed the estimates by 0.8 percentage points or less, except for late combined treatment with each control used once (16.3 to 13.5 percentage points); with each control used only once, only 74\% of early IVT patients could be matched, so that row describes a different set of patients. Matching on exact NIHSS increased the estimates by up to 3.7 percentage points. Diabetes is already a matching feature; additionally matching on congestive heart failure and hypertension reduced the estimate for early MT alone from 16.6 to 12.6 percentage points, and changed the others by 2.1 percentage points or less. Additionally matching on LVO was possible for only 18--35\% of treated patients, because few untreated patients had a matching LVO record; among those who could be matched, the MT-based strategies showed much larger effects (late MT alone 14.1, early IVT with late MT 20.3, early combined treatment 29.5 percentage points), consistent with untreated patients with an LVO doing badly, so the primary analysis may underestimate the benefit of MT. This matched subset is small and selected, however. Changing the early/late cut-off or the cohort restrictions changed the size of some effects, mostly by 3 percentage points or less, but not their direction. Dropping the 'no worse than before the stroke' criterion made little difference (1.4 percentage points or less); the stricter mRS 0--1 outcome reduced every difference, most for the MT-based strategies (for example, early combined treatment from 21.9 to 11.2 percentage points), and the looser mRS 0--3 outcome increased the differences for the MT-based strategies other than late combined treatment. The 95\% confidence interval included zero in four analyses, all of late strategies: late IVT alone when also matching on LVO or with a 300-minute cut-off, and late MT alone and late combined treatment with the mRS 0--1 outcome.
 
 \begin{landscape}
 {
@@ -1165,22 +1165,22 @@ Analysis & \makecell[l]{Early IVT\\only} & \makecell[l]{Late IVT\\only} & \makec
 \endhead
 \bottomrule
 \endlastfoot
-Primary & 12.4 (11.6 to 13.2) & 6.3 (2.3 to 10.3) & 17.2 (13.3 to 21.0) & 8.3 (5.3 to 11.2) & 23.5 (20.8 to 26.2) & 11.0 (8.5 to 13.4) & 17.0 (5.9 to 28.1) \\
-Cluster-robust CI (clustered on control) & 12.4 (11.5 to 13.3) & 6.3 (2.6 to 10.0) & 17.2 (13.5 to 20.8) & 8.3 (5.5 to 11.1) & 23.5 (20.9 to 26.1) & 11.0 (8.5 to 13.5) & 17.0 (6.6 to 27.4) \\
-Controls used once only ($k=1$) & 11.6 (10.6 to 12.5) & 6.9 (2.9 to 10.9) & 16.7 (12.9 to 20.6) & 7.2 (4.2 to 10.1) & 22.8 (20.1 to 25.5) & 9.7 (7.2 to 12.2) & 17.0 (5.9 to 28.1) \\
-Controls used up to 5 times ($k=5$) & 12.5 (11.7 to 13.3) & 6.3 (2.3 to 10.3) & 17.2 (13.3 to 21.0) & 8.2 (5.3 to 11.1) & 23.1 (20.4 to 25.7) & 10.5 (8.1 to 13.0) & 17.0 (5.9 to 28.1) \\
-Unlimited control reuse & 12.7 (11.9 to 13.5) & 6.3 (2.3 to 10.3) & 17.2 (13.3 to 21.0) & 8.2 (5.3 to 11.1) & 23.0 (20.3 to 25.7) & 10.5 (8.1 to 13.0) & 17.0 (5.9 to 28.1) \\
-Match on exact NIHSS (not band) & 12.6 (11.7 to 13.4) & 8.7 (4.7 to 12.7) & 18.8 (14.9 to 22.7) & 7.2 (4.2 to 10.2) & 24.4 (21.6 to 27.1) & 11.3 (8.8 to 13.8) & 16.8 (5.5 to 28.0) \\
-Also match on CHF, hypertension, diabetes & 12.3 (11.4 to 13.1) & 9.1 (5.0 to 13.1) & 12.6 (8.5 to 16.7) & 4.5 (1.4 to 7.6) & 23.5 (20.7 to 26.2) & 8.3 (5.8 to 10.9) & 18.2 (7.0 to 29.5) \\
-Also match on LVO & 13.2 (11.3 to 15.1) & 9.3 (1.9 to 16.7) & 20.5 (12.8 to 28.2) & 17.0 (11.3 to 22.8) & 30.9 (25.5 to 36.3) & 21.1 (16.1 to 26.2) & 27.3 (9.8 to 44.8) \\
-Early/late cut-off 240 min & 13.1 (12.3 to 14.0) & 8.9 (6.6 to 11.2) & 16.9 (12.3 to 21.4) & 6.2 (3.5 to 9.0) & 23.6 (20.4 to 26.8) & 13.0 (10.7 to 15.3) & 11.4 (4.8 to 17.9) \\
-Early/late cut-off 300 min & 12.5 (11.7 to 13.3) & 11.8 (5.4 to 18.2) & 15.1 (11.6 to 18.6) & 7.5 (4.4 to 10.7) & 20.3 (17.9 to 22.7) & 10.4 (7.7 to 13.2) & 22.2 (5.2 to 39.3) \\
-All teams (no MT-volume limit) & 12.7 (11.9 to 13.5) & 7.3 (3.4 to 11.2) & 17.1 (13.2 to 20.9) & 6.7 (3.8 to 9.7) & 21.8 (19.1 to 24.5) & 11.1 (8.7 to 13.6) & 13.5 (2.2 to 24.7) \\
-Teams with at least 20 patients given MT & 11.8 (11.0 to 12.7) & 10.3 (6.2 to 14.4) & 17.1 (13.3 to 21.0) & 7.4 (4.4 to 10.4) & 23.4 (20.7 to 26.1) & 10.7 (8.2 to 13.2) & 11.4 (0.1 to 22.8) \\
-Include perfusion imaging patients & 12.9 (12.1 to 13.7) & 9.1 (5.2 to 13.0) & 14.8 (11.3 to 18.4) & 5.9 (3.4 to 8.5) & 23.5 (21.0 to 26.0) & 10.1 (7.8 to 12.3) & 13.0 (3.4 to 22.5) \\
-Outcome: mRS 0--2 only & 11.2 (10.4 to 12.0) & 6.8 (2.9 to 10.7) & 16.8 (13.0 to 20.6) & 7.8 (4.9 to 10.7) & 23.2 (20.5 to 25.9) & 10.9 (8.5 to 13.4) & 17.7 (6.7 to 28.8) \\
-Outcome: mRS 0--1 or no worse & 10.2 (9.5 to 11.0) & 5.7 (2.1 to 9.4) & 9.2 (6.0 to 12.4) & 4.3 (2.0 to 6.7) & 11.7 (9.4 to 13.9) & 4.8 (2.8 to 6.8) & 6.4 ($-$2.5 to 15.3) \\
-Outcome: mRS 0--3 or no worse & 11.7 (10.9 to 12.5) & 5.9 (2.0 to 9.9) & 21.1 (16.9 to 25.2) & 8.6 (5.4 to 11.8) & 25.7 (22.9 to 28.5) & 14.6 (12.0 to 17.3) & 12.8 (1.1 to 24.4) \\
+Primary & 12.1 (11.3 to 12.9) & 7.0 (3.0 to 11.0) & 16.6 (12.7 to 20.4) & 5.1 (2.1 to 8.1) & 21.9 (19.2 to 24.6) & 8.3 (5.8 to 10.9) & 16.3 (5.2 to 27.4) \\
+Cluster-robust CI (clustered on control) & 12.1 (11.2 to 13.1) & 7.0 (3.3 to 10.8) & 16.6 (12.9 to 20.2) & 5.1 (2.3 to 7.9) & 21.9 (19.2 to 24.5) & 8.3 (5.9 to 10.8) & 16.3 (6.3 to 26.3) \\
+Controls used once only ($k=1$) & 11.4 (10.5 to 12.4) & 7.8 (3.8 to 11.8) & 16.6 (12.7 to 20.5) & 5.1 (2.1 to 8.1) & 22.6 (19.9 to 25.3) & 8.9 (6.3 to 11.4) & 13.5 (2.2 to 24.7) \\
+Controls used up to 5 times ($k=5$) & 12.1 (11.3 to 12.9) & 7.0 (3.0 to 11.0) & 16.7 (12.8 to 20.5) & 5.2 (2.2 to 8.2) & 22.6 (19.9 to 25.3) & 8.3 (5.8 to 10.8) & 16.3 (5.2 to 27.4) \\
+Unlimited control reuse & 11.9 (11.1 to 12.7) & 7.0 (3.0 to 11.0) & 16.7 (12.8 to 20.5) & 5.2 (2.2 to 8.2) & 22.6 (19.9 to 25.3) & 8.3 (5.8 to 10.8) & 16.3 (5.2 to 27.4) \\
+Match on exact NIHSS (not band) & 12.8 (11.9 to 13.6) & 10.7 (6.7 to 14.8) & 19.0 (14.9 to 23.0) & 5.1 (2.0 to 8.3) & 23.8 (21.0 to 26.6) & 11.6 (9.0 to 14.1) & 19.7 (8.4 to 31.0) \\
+Also match on CHF, hypertension & 12.3 (11.4 to 13.1) & 9.1 (5.0 to 13.1) & 12.6 (8.5 to 16.7) & 4.5 (1.4 to 7.6) & 23.5 (20.7 to 26.2) & 8.3 (5.8 to 10.9) & 18.2 (7.0 to 29.5) \\
+Also match on LVO & 11.9 (10.0 to 13.9) & 5.8 ($-$1.8 to 13.4) & 19.8 (11.3 to 28.3) & 14.1 (7.6 to 20.5) & 29.5 (23.5 to 35.6) & 20.3 (14.9 to 25.8) & 32.7 (14.3 to 51.0) \\
+Early/late cut-off 240 min & 13.5 (12.7 to 14.4) & 10.0 (7.7 to 12.3) & 17.8 (13.3 to 22.4) & 5.4 (2.6 to 8.2) & 25.1 (21.9 to 28.3) & 12.3 (9.9 to 14.6) & 10.2 (3.5 to 16.8) \\
+Early/late cut-off 300 min & 12.9 (12.1 to 13.7) & 5.6 ($-$0.9 to 12.1) & 16.0 (12.5 to 19.4) & 4.3 (1.0 to 7.5) & 20.7 (18.3 to 23.1) & 9.1 (6.3 to 11.9) & 20.6 (3.5 to 37.8) \\
+All teams (no MT-volume limit) & 12.7 (11.9 to 13.5) & 8.4 (4.5 to 12.3) & 15.1 (11.2 to 18.9) & 7.0 (4.0 to 9.9) & 22.8 (20.1 to 25.5) & 10.7 (8.2 to 13.2) & 17.0 (5.9 to 28.1) \\
+Teams with at least 20 patients given MT & 12.2 (11.3 to 13.0) & 8.3 (4.1 to 12.4) & 17.8 (14.0 to 21.7) & 6.8 (3.8 to 9.9) & 23.9 (21.2 to 26.6) & 10.8 (8.3 to 13.4) & 12.1 (0.8 to 23.5) \\
+Include perfusion imaging patients & 12.5 (11.7 to 13.4) & 6.4 (2.4 to 10.3) & 14.7 (11.2 to 18.3) & 5.9 (3.3 to 8.5) & 24.1 (21.6 to 26.6) & 10.6 (8.3 to 12.8) & 12.5 (2.9 to 22.1) \\
+Outcome: mRS 0--2 only & 11.1 (10.3 to 11.9) & 6.6 (2.7 to 10.5) & 16.5 (12.6 to 20.3) & 5.0 (2.0 to 8.0) & 21.6 (18.9 to 24.3) & 8.3 (5.8 to 10.8) & 17.7 (6.7 to 28.8) \\
+Outcome: mRS 0--1 or no worse & 9.9 (9.2 to 10.7) & 5.6 (1.9 to 9.3) & 10.0 (6.8 to 13.2) & 2.1 ($-$0.3 to 4.6) & 11.2 (8.9 to 13.4) & 2.2 (0.1 to 4.3) & 2.1 ($-$7.2 to 11.4) \\
+Outcome: mRS 0--3 or no worse & 11.3 (10.4 to 12.1) & 7.0 (3.1 to 11.0) & 19.6 (15.5 to 23.8) & 6.5 (3.3 to 9.8) & 25.0 (22.2 to 27.8) & 12.2 (9.6 to 14.9) & 13.5 (1.8 to 25.1) \\
 \end{longtable}
 }
 \end{landscape}
@@ -1192,7 +1192,7 @@ Outcome: mRS 0--3 or no worse & 11.7 (10.9 to 12.5) & 5.9 (2.0 to 9.9) & 21.1 (1
     \label{fig:sens_tte}
 \end{figure}
 
-When several untreated patients match a treated patient, one is picked at random. Repeating the matching with 20 different random seeds (Table \ref{tab:sens_seeds}) showed that this choice hardly affects the estimate for early IVT alone (12.1--13.0 percentage points), but matters more for the smaller groups (for example, early MT alone 12.8--18.5 and late combined treatment 5.7--19.1 percentage points). The primary seed was not unusual, although it was not the median. The 95\% confidence interval excluded zero for every seed in every strategy except late combined treatment, for which it did so for 18 of 20 seeds.
+When several untreated patients match a treated patient, one is picked at random. Repeating the matching with 20 different random seeds (Table \ref{tab:sens_seeds}) showed that this choice hardly affects the estimate for early IVT alone (12.1--13.0 percentage points), but matters more for the smaller groups (for example, early MT alone 13.9--18.2 and late combined treatment 7.8--19.1 percentage points). The primary seed was not the median: it gave lower estimates than the median for five of the seven strategies, and for early IVT with late MT (8.3 percentage points) it was below all 20 other seeds. The 95\% confidence interval excluded zero for every seed in every strategy except late combined treatment, for which it did so for 14 of 20 seeds.
 
 \begin{table}[htbp]
 \centering
@@ -1203,13 +1203,13 @@ When several untreated patients match a treated patient, one is picked at random
 \toprule
 Treatment strategy & Primary & Median & Minimum & Maximum & Seeds with CI excluding 0 \\
 \midrule
-Early IVT only & 12.4 & 12.6 & 12.1 & 13.0 & 20 \\
-Late IVT only & 6.3 & 8.4 & 5.9 & 10.7 & 20 \\
-Early MT only & 17.2 & 15.7 & 12.8 & 18.5 & 20 \\
-Late MT only & 8.3 & 6.1 & 4.6 & 8.6 & 20 \\
-Early IVT + early MT & 23.5 & 22.2 & 21.0 & 23.5 & 20 \\
-Early IVT + late MT & 11.0 & 9.9 & 8.3 & 12.1 & 20 \\
-Late IVT + late MT & 17.0 & 15.2 & 5.7 & 19.1 & 18 \\
+Early IVT only & 12.1 & 12.5 & 12.1 & 13.0 & 20 \\
+Late IVT only & 7.0 & 8.3 & 6.1 & 11.2 & 20 \\
+Early MT only & 16.6 & 15.6 & 13.9 & 18.2 & 20 \\
+Late MT only & 5.1 & 6.2 & 4.9 & 7.6 & 20 \\
+Early IVT + early MT & 21.9 & 22.5 & 20.9 & 23.7 & 20 \\
+Early IVT + late MT & 8.3 & 10.0 & 8.7 & 11.3 & 20 \\
+Late IVT + late MT & 16.3 & 14.2 & 7.8 & 19.1 & 14 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1404,7 +1404,7 @@ Seed 3 & 13.1 (12.3 to 14.0) & 8.8 (6.1 to 11.5) & 17.5 (14.2 to 20.9) & 8.2 (5.
 
 The E-value is the minimum strength of association, on the risk-ratio scale, that an unmeasured confounder would need to have with both the treatment and the outcome, beyond the measured covariates, to fully explain away an observed effect \citesupp{vanderweele2017evalue}. A second E-value is given for the confidence limit closest to no effect. Table \ref{tab:evalues} gives E-values for each method. For the target trial emulation, risk ratios are the treated proportion divided by the control proportion. For the S-learner, the odds ratio is the exponential of the mean individual log odds ratio, converted to an approximate risk ratio as the square root of the odds ratio because a good outcome is common. For the causal forest, the ATT was converted to a risk ratio by comparing the observed proportion with a good outcome among treated patients ($p_1$) with their estimated proportion without treatment ($p_1 - \mathrm{ATT}$). These conversions are approximate, and the S-learner confidence intervals do not include model uncertainty, so its E-values for the confidence limit are optimistic.
 
-For the target trial emulation, point-estimate E-values ranged from 1.58 (late IVT alone) to 3.46 (early combined treatment); to move the confidence interval for early combined treatment to include no effect, an unmeasured confounder would need a risk ratio of at least 3.1 with both treatment and good outcome, given that the main prognostic factors (age, severity and pre-stroke disability) are already matched. For late IVT alone, the confidence-limit E-value was 1.29, so quite modest unmeasured confounding could explain that result. For the causal forest, E-values were 1.73 (late IVT alone) to 3.52 (early combined treatment) for the point estimates and 1.46--3.10 for the confidence limits, similar to those for the target trial emulation. Except for early combined treatment and early MT alone, these E-values are moderate: plausible unmeasured factors, such as clinicians' judgement of frailty or imaging findings, could be of similar strength.
+For the target trial emulation, point-estimate E-values ranged from 1.63 (late IVT alone) to 3.17 (early combined treatment); to move the confidence interval for early combined treatment to include no effect, an unmeasured confounder would need a risk ratio of at least 2.85 with both treatment and good outcome, given that the main prognostic factors (age, severity, pre-stroke disability and diabetes) are already matched. For late MT alone and late IVT alone, the confidence-limit E-values were 1.34 and 1.35, so quite modest unmeasured confounding could explain those results. For the causal forest, E-values were 1.73 (late IVT alone) to 3.52 (early combined treatment) for the point estimates and 1.46--3.10 for the confidence limits, similar to those for the target trial emulation. Except for early combined treatment and early MT alone, these E-values are moderate: plausible unmeasured factors, such as clinicians' judgement of frailty or imaging findings, could be of similar strength.
 
 \begin{table}[htbp]
 \centering
@@ -1418,13 +1418,13 @@ For the target trial emulation, point-estimate E-values ranged from 1.58 (late I
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
 Treatment strategy & RR (95\% CI) & E & E (CI) & OR (95\% CI) & E & E (CI) & RR & E & E (CI) \\
 \midrule
-Early IVT only & 1.34 (1.31--1.37) & 2.01 & 1.95 & 1.90 (1.90--1.90) & 2.10 & 2.10 & 1.36 & 2.06 & 1.99 \\
-Late IVT only & 1.15 (1.05--1.27) & 1.58 & 1.29 & 1.51 (1.50--1.52) & 1.76 & 1.75 & 1.22 & 1.73 & 1.53 \\
-Early MT only & 1.78 (1.56--2.04) & 2.97 & 2.49 & 2.71 (2.68--2.75) & 2.68 & 2.66 & 1.82 & 3.05 & 2.52 \\
-Late MT only & 1.33 (1.20--1.47) & 1.99 & 1.69 & 1.60 (1.59--1.62) & 1.85 & 1.84 & 1.34 & 2.01 & 1.76 \\
-Early IVT + early MT & 2.02 (1.85--2.21) & 3.46 & 3.11 & 3.18 (3.15--3.21) & 2.96 & 2.95 & 2.05 & 3.52 & 3.10 \\
-Early IVT + late MT & 1.42 (1.31--1.54) & 2.19 & 1.95 & 1.83 (1.82--1.84) & 2.04 & 2.03 & 1.48 & 2.31 & 2.06 \\
-Late IVT + late MT & 1.63 (1.17--2.27) & 2.65 & 1.62 & 1.98 (1.91--2.06) & 2.17 & 2.11 & 1.48 & 2.33 & 1.46 \\
+Early IVT only & 1.33 (1.30--1.35) & 1.99 & 1.93 & 1.90 (1.90--1.90) & 2.10 & 2.10 & 1.36 & 2.06 & 1.99 \\
+Late IVT only & 1.18 (1.07--1.29) & 1.63 & 1.35 & 1.51 (1.50--1.52) & 1.76 & 1.75 & 1.22 & 1.73 & 1.53 \\
+Early MT only & 1.74 (1.52--1.99) & 2.87 & 2.41 & 2.71 (2.68--2.75) & 2.68 & 2.66 & 1.82 & 3.05 & 2.52 \\
+Late MT only & 1.18 (1.07--1.30) & 1.64 & 1.34 & 1.60 (1.59--1.62) & 1.85 & 1.84 & 1.34 & 2.01 & 1.76 \\
+Early IVT + early MT & 1.88 (1.73--2.05) & 3.17 & 2.85 & 3.18 (3.15--3.21) & 2.96 & 2.95 & 2.05 & 3.52 & 3.10 \\
+Early IVT + late MT & 1.29 (1.19--1.39) & 1.90 & 1.67 & 1.83 (1.82--1.84) & 2.04 & 2.03 & 1.48 & 2.31 & 2.06 \\
+Late IVT + late MT & 1.59 (1.15--2.20) & 2.56 & 1.56 & 1.98 (1.91--2.06) & 2.17 & 2.11 & 1.48 & 2.33 & 1.46 \\
 \bottomrule
 \end{tabular}%
 }
@@ -1434,9 +1434,9 @@ Late IVT + late MT & 1.63 (1.17--2.27) & 2.65 & 1.62 & 1.98 (1.91--2.06) & 2.17 
 
 We also applied the omitted variable bias framework of Cinelli and Hazlett \citesupp{cinelli2020sensemakr}, which describes the strength of an unmeasured confounder by its partial $R^2$: the proportion of the residual variance of treatment, and of outcome, that it explains. The robustness value $RV_q$ ($q=1$) is the minimum partial $R^2$ that a confounder would need with both treatment and outcome to reduce the estimate to zero, and $RV_{q,\alpha}$ is the minimum needed to make the 95\% confidence interval include zero. Benchmark bounds give the adjusted estimate if a confounder were one, two or three times as strongly associated with treatment and with outcome as an observed covariate. The framework applies to linear regression, so for each method we fitted a linear probability model of good outcome on treatment and the method's covariates, separately for each treatment strategy: in the matched sample for the target trial emulation (adjusting for the matching features and comorbidities), and in each treatment group with all untreated patients for the S-learner (adjusting for its features, stroke team and ethnicity) and the causal forest (adjusting for its first-stage confounders, including stroke team and year). These linear models are simpler than the S-learner and causal forest: each covariate has a single, additive linear effect, with no non-linear relationships or interactions, and predicted probabilities are not constrained to lie between 0 and 1, so contours far from the observed estimate (for example, effects below $-$50 percentage points) are extrapolations with no meaning on the probability scale. They are therefore linear stand-ins for the S-learner and causal forest, not sensitivity analyses of those models themselves, and they complement the E-values (Section~\ref{sec:evalues}), which can be calculated from any estimate. We include the sensemakr analyses for completeness, because the framework is widely used, its robustness values have a direct interpretation, and benchmarking against observed covariates shows how strong an unmeasured confounder would need to be relative to known determinants of treatment and outcome. The formulas of the sensemakr package were implemented directly, because the Python package was not compatible with the version of pandas used; the implementation reproduces the package's published worked example.
 
-The linear models gave estimates close to the target trial emulation and the S-learner (Table \ref{tab:sensemakr_rv}). With the causal forest's confounders they were 1.8--2.6 percentage points below the causal forest ATT for every strategy except late IVT alone (for example, 21.1 against 23.7 percentage points for early combined treatment), so the linear and causal forest models agree on the pattern of effects. In the matched samples, robustness values were 6.8--23.8\%: for early combined treatment, an unmeasured confounder would need to explain 23.8\% of the residual variance of both treatment and outcome to remove the effect. In the whole cohort, where each treatment group is compared with all untreated patients and treatment therefore explains little of the variance, robustness values were lower (1.7--10.4\%), and lowest for late MT alone and late combined treatment.
+The linear models gave estimates close to the target trial emulation and the S-learner (Table \ref{tab:sensemakr_rv}). With the causal forest's confounders they were 1.8--2.6 percentage points below the causal forest ATT for every strategy except late IVT alone (for example, 21.1 against 23.7 percentage points for early combined treatment), so the linear and causal forest models agree on the pattern of effects. In the matched samples, robustness values were 6.2--22.6\%: for early combined treatment, an unmeasured confounder would need to explain 22.6\% of the residual variance of both treatment and outcome to remove the effect. In the whole cohort, where each treatment group is compared with all untreated patients and treatment therefore explains little of the variance, robustness values were lower (1.7--10.4\%), and lowest for late MT alone and late combined treatment.
 
-Benchmarking against observed covariates (Table \ref{tab:sensemakr_bounds} and Figures \ref{fig:sensemakr_tte}--\ref{fig:sensemakr_cf}) separated the IVT-only and MT-based strategies. Every effect except that of late MT alone remained positive for an unmeasured confounder three times as strong as age. The effects of IVT alone also survived a confounder as strong as NIHSS, even three times as strong, because NIHSS is only weakly related to receiving IVT alone. In contrast, a confounder as strong as NIHSS would remove most of the effect of MT-based strategies (early MT alone 1.3, early combined treatment 6.4 percentage points), and one as strong as pre-stroke disability would roughly halve the effects of early MT alone and early combined treatment and remove those of late MT. Stroke severity and pre-stroke disability are the strongest measured determinants of both MT and outcome, and are already adjusted for; an unmeasured confounder would have to be of similar strength beyond them to overturn the MT results. LVO status, imaging findings and frailty are the most plausible candidates. Within the matched samples, benchmark bounds were uninformative, because matching makes pre-stroke mRS, age and NIHSS band almost unrelated to treatment (adjusted estimates changed by at most 1.3 percentage points).
+Benchmarking against observed covariates (Table \ref{tab:sensemakr_bounds} and Figures \ref{fig:sensemakr_tte}--\ref{fig:sensemakr_cf}) separated the IVT-only and MT-based strategies. Every effect except that of late MT alone remained positive for an unmeasured confounder three times as strong as age. The effects of IVT alone also survived a confounder as strong as NIHSS, even three times as strong, because NIHSS is only weakly related to receiving IVT alone. In contrast, a confounder as strong as NIHSS would remove most of the effect of MT-based strategies (early MT alone 1.3, early combined treatment 6.4 percentage points), and one as strong as pre-stroke disability would roughly halve the effects of early MT alone and early combined treatment and remove those of late MT. Stroke severity and pre-stroke disability are the strongest measured determinants of both MT and outcome, and are already adjusted for; an unmeasured confounder would have to be of similar strength beyond them to overturn the MT results. LVO status, imaging findings and frailty are the most plausible candidates. Within the matched samples, benchmark bounds were uninformative, because matching makes pre-stroke mRS, age and NIHSS band almost unrelated to treatment (adjusted estimates changed by at most 1.6 percentage points).
 
 \begin{table}[htbp]
 \centering
@@ -1450,13 +1450,13 @@ Benchmarking against observed covariates (Table \ref{tab:sensemakr_bounds} and F
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
 Treatment strategy & Estimate (95\% CI) & $RV_q$ & $RV_{q,\alpha}$ & Estimate (95\% CI) & $RV_q$ & $RV_{q,\alpha}$ & Estimate (95\% CI) & $RV_q$ & $RV_{q,\alpha}$ \\
 \midrule
-Early IVT only & 12.4 (11.6--13.2) & 12.7 & 12.0 & 11.2 (10.4--12.0) & 10.4 & 9.7 & 11.2 (10.4--11.9) & 10.4 & 9.7 \\
-Late IVT only & 6.5 (2.8--10.3) & 6.8 & 2.9 & 8.9 (6.3--11.6) & 3.3 & 2.4 & 8.9 (6.3--11.5) & 3.3 & 2.3 \\
-Early MT only & 17.0 (13.4--20.7) & 18.0 & 14.5 & 15.6 (12.8--18.4) & 5.4 & 4.4 & 15.5 (12.7--18.3) & 5.3 & 4.4 \\
-Late MT only & 8.5 (5.7--11.2) & 9.5 & 6.5 & 6.6 (4.4--8.7) & 3.0 & 2.0 & 6.5 (4.3--8.7) & 2.9 & 2.0 \\
-Early IVT + early MT & 23.5 (21.0--26.0) & 23.8 & 21.5 & 21.1 (19.1--23.2) & 9.6 & 8.7 & 21.1 (19.0--23.1) & 9.5 & 8.7 \\
-Early IVT + late MT & 11.1 (8.8--13.5) & 12.1 & 9.7 & 10.3 (8.4--12.1) & 5.2 & 4.3 & 10.2 (8.3--12.1) & 5.1 & 4.2 \\
-Late IVT + late MT & 17.4 (6.9--27.9) & 17.9 & 7.5 & 12.9 (5.5--20.4) & 1.7 & 0.7 & 12.8 (5.3--20.3) & 1.7 & 0.7 \\
+Early IVT only & 12.2 (11.4--13.0) & 12.5 & 11.8 & 11.2 (10.4--12.0) & 10.4 & 9.7 & 11.2 (10.4--11.9) & 10.4 & 9.7 \\
+Late IVT only & 7.0 (3.3--10.8) & 7.3 & 3.5 & 8.9 (6.3--11.6) & 3.3 & 2.4 & 8.9 (6.3--11.5) & 3.3 & 2.3 \\
+Early MT only & 17.1 (13.5--20.7) & 18.2 & 14.6 & 15.6 (12.8--18.4) & 5.4 & 4.4 & 15.5 (12.7--18.3) & 5.3 & 4.4 \\
+Late MT only & 5.5 (2.7--8.3) & 6.2 & 3.1 & 6.6 (4.4--8.7) & 3.0 & 2.0 & 6.5 (4.3--8.7) & 2.9 & 2.0 \\
+Early IVT + early MT & 22.3 (19.8--24.8) & 22.6 & 20.3 & 21.1 (19.1--23.2) & 9.6 & 8.7 & 21.1 (19.0--23.1) & 9.5 & 8.7 \\
+Early IVT + late MT & 8.7 (6.3--11.0) & 9.5 & 7.0 & 10.3 (8.4--12.1) & 5.2 & 4.3 & 10.2 (8.3--12.1) & 5.1 & 4.2 \\
+Late IVT + late MT & 17.6 (7.1--28.1) & 18.1 & 7.7 & 12.9 (5.5--20.4) & 1.7 & 0.7 & 12.8 (5.3--20.3) & 1.7 & 0.7 \\
 \bottomrule
 \end{tabular}%
 }
@@ -1509,7 +1509,7 @@ Late IVT + late MT & 12.8 & 5.7 & $-$8.6 & 3.8 & $-$14.3 & 10.7 & 6.4 \\
 
 To show how much each estimate depends on adjustment for the strongest measured confounders, we repeated each analysis leaving out stroke severity, age or pre-stroke disability in turn (Table~\ref{tab:loo}). For the target trial emulation, the confounder was removed from the exact matching features (for stroke severity, the NIHSS band) and matching was repeated. For the S-learner, it was removed from the model features and the model refitted with the same tuned hyperparameters and cross-validation folds; estimates are the mean counterfactual difference in the probability of a good outcome in the treated, rather than the log odds ratio of Table~\ref{tab:effects}. For the causal forest, it was removed from both the effect modifiers and the first-stage confounders, and the doubly robust ATT re-estimated. Leaving out a confounder that is measured is a deliberate misspecification, not a plausible alternative analysis: the change in the estimate indicates how much bias an unmeasured confounder of similar strength, acting in the same direction, could cause. This complements the sensemakr benchmarks (Section~\ref{sec:sensemakr}), using the S-learner and causal forest themselves rather than linear stand-ins.
 
-The three methods agreed closely. Leaving out age changed the estimates little ($-$1.2 to $+$5.0 percentage points; the largest changes were for late IVT + late MT, the smallest group). Leaving out pre-stroke disability reduced every estimate, by 0.7--3.4 percentage points for IVT alone and 4.7--11.3 percentage points for the MT-based strategies. Leaving out stroke severity changed the estimates for IVT alone by $-$2.7 to $+$4.0 percentage points, because stroke severity is only weakly related to receiving IVT alone in this cohort of non-mild strokes. In contrast, it reduced the estimates for every MT-based strategy by 10.3--19.5 percentage points, to between $-$5.2 and $+$5.1 percentage points: patients selected for MT had more severe strokes, and so a worse prognosis, than untreated patients. The MT results therefore depend heavily on adjustment for stroke severity, consistent with the sensemakr benchmarks; a residual unmeasured confounder could remove the benefit of MT only if it were comparable in strength to stroke severity itself, after stroke severity, age and pre-stroke disability have been adjusted for.
+The three methods agreed closely. Leaving out age changed the estimates little ($+$0.4 to $+$3.6 percentage points). Leaving out pre-stroke disability reduced every estimate, by 0.5--3.4 percentage points for IVT alone and 3.1--7.8 percentage points for the MT-based strategies. Leaving out stroke severity reduced the estimates for IVT alone by only 0.6--2.7 percentage points, because stroke severity is only weakly related to receiving IVT alone in this cohort of non-mild strokes. In contrast, it reduced the estimates for every MT-based strategy by 9.5--19.5 percentage points, to between $-$5.2 and $+$5.3 percentage points: patients selected for MT had more severe strokes, and so a worse prognosis, than untreated patients. The MT results therefore depend heavily on adjustment for stroke severity, consistent with the sensemakr benchmarks; a residual unmeasured confounder could remove the benefit of MT only if it were comparable in strength to stroke severity itself, after stroke severity, age and pre-stroke disability have been adjusted for.
 
 \begin{table}[htbp]
 \centering
@@ -1525,13 +1525,13 @@ The three methods agreed closely. Leaving out age changed the estimates little (
 \cmidrule(lr){3-5} \cmidrule(lr){7-9} \cmidrule(lr){11-13}
 Treatment strategy & Primary & NIHSS & Age & mRS & Primary & NIHSS & Age & mRS & Primary & NIHSS & Age & mRS \\
 \midrule
-Early IVT only & 12.4 & 10.7 & 13.1 & 9.2 & 12.5 & 10.1 & 13.1 & 9.2 & 13.0 & 10.3 & 13.4 & 9.6 \\
-Late IVT only & 6.3 & 10.3 & 9.7 & 5.6 & 8.1 & 7.2 & 8.9 & 5.3 & 8.4 & 7.0 & 8.9 & 5.6 \\
-Early MT only & 17.2 & 2.9 & 16.0 & 10.9 & 17.2 & 1.3 & 18.9 & 10.9 & 17.5 & $-$0.6 & 19.6 & 11.5 \\
-Late MT only & 8.3 & $-$5.0 & 7.5 & 1.8 & 7.8 & $-$4.4 & 9.6 & 2.3 & 8.5 & $-$5.2 & 10.0 & 3.1 \\
-Early IVT + early MT & 23.5 & 4.9 & 24.4 & 16.5 & 21.7 & 5.1 & 23.4 & 16.0 & 23.7 & 4.2 & 25.1 & 17.9 \\
-Early IVT + late MT & 11.0 & $-$2.3 & 12.1 & 4.3 & 10.6 & $-$3.2 & 12.5 & 5.4 & 12.0 & $-$3.8 & 14.1 & 6.6 \\
-Late IVT + late MT & 17.0 & $-$1.4 & 22.0 & 5.7 & 12.9 & 2.6 & 14.8 & 8.2 & 14.3 & $-$0.1 & 15.0 & 8.7 \\
+Early IVT only & 12.1 & 10.6 & 13.2 & 9.3 & 12.5 & 10.1 & 13.1 & 9.2 & 13.0 & 10.3 & 13.4 & 9.6 \\
+Late IVT only & 7.0 & 6.5 & 8.4 & 6.6 & 8.1 & 7.2 & 8.9 & 5.3 & 8.4 & 7.0 & 8.9 & 5.6 \\
+Early MT only & 16.6 & $-$0.3 & 17.0 & 13.4 & 17.2 & 1.3 & 18.9 & 10.9 & 17.5 & $-$0.6 & 19.6 & 11.5 \\
+Late MT only & 5.1 & $-$4.4 & 8.7 & 1.8 & 7.8 & $-$4.4 & 9.6 & 2.3 & 8.5 & $-$5.2 & 10.0 & 3.1 \\
+Early IVT + early MT & 21.9 & 5.3 & 23.3 & 16.6 & 21.7 & 5.1 & 23.4 & 16.0 & 23.7 & 4.2 & 25.1 & 17.9 \\
+Early IVT + late MT & 8.3 & $-$3.4 & 11.6 & 4.2 & 10.6 & $-$3.2 & 12.5 & 5.4 & 12.0 & $-$3.8 & 14.1 & 6.6 \\
+Late IVT + late MT & 16.3 & 2.1 & 17.7 & 8.5 & 12.9 & 2.6 & 14.8 & 8.2 & 14.3 & $-$0.1 & 15.0 & 8.7 \\
 \bottomrule
 \end{tabular}%
 }
@@ -1569,7 +1569,7 @@ The same predictions can be arranged to ask a question that clinicians face dire
 
 \subsection{Comparison with randomised trials of IVT}
 
-Our estimates for IVT alone agree closely with the randomised evidence in absolute terms and in their dependence on time. In the individual patient data meta-analysis of Emberson et al., alteplase increased the proportion of patients with an excellent outcome by about 10 percentage points when given within 3 hours and about 5 percentage points at 3--4.5 hours \citesupp{emberson_effect_2014}. The causal forest estimated an absolute gain in good outcome at discharge of 13.0 percentage points for IVT within 4.5 hours and 8.4 percentage points after 4.5 hours; the S-learner gave 12.5 and 8.1, and the matched analysis 12.4 and 6.3 percentage points. Emberson et al.\ estimated that the benefit of alteplase reached zero at 6.3 hours after onset (95\% CI 5.0--13.8) \citesupp{emberson_effect_2014}; our linear model placed this point at 6.8 hours. The agreement is notable given that the two estimates come from different designs, eras and outcome definitions, although ours is extrapolated beyond the six hours within which IVT was given in our data.
+Our estimates for IVT alone agree closely with the randomised evidence in absolute terms and in their dependence on time. In the individual patient data meta-analysis of Emberson et al., alteplase increased the proportion of patients with an excellent outcome by about 10 percentage points when given within 3 hours and about 5 percentage points at 3--4.5 hours \citesupp{emberson_effect_2014}. The causal forest estimated an absolute gain in good outcome at discharge of 13.0 percentage points for IVT within 4.5 hours and 8.4 percentage points after 4.5 hours; the S-learner gave 12.5 and 8.1, and the matched analysis 12.1 and 7.0 percentage points. Emberson et al.\ estimated that the benefit of alteplase reached zero at 6.3 hours after onset (95\% CI 5.0--13.8) \citesupp{emberson_effect_2014}; our linear model placed this point at 6.8 hours. The agreement is notable given that the two estimates come from different designs, eras and outcome definitions, although ours is extrapolated beyond the six hours within which IVT was given in our data.
 
 Our relative effects were larger than those of the trials. The S-learner odds ratio for early IVT alone was about 1.9, against 1.75 within 3 hours and 1.26 at 3--4.5 hours in the meta-analysis \citesupp{emberson_effect_2014}. Several differences in design may contribute. We restricted the cohort to patients with NIHSS above 5 or a recorded large vessel occlusion, we measured a good outcome at discharge (mRS 0--2, or no worse than before the stroke) and not mRS 0--1 at 3--6 months, and door-to-needle times and stroke unit care have improved since the trials. Residual confounding is also likely to act in this direction: patients who arrive early with a disabling stroke and are not treated with IVT usually have a reason, such as anticoagulation, recent surgery, frailty or a clinical judgement of futility, and not all of these reasons are captured in our covariates.
 
@@ -1581,7 +1581,7 @@ We did not examine intracranial haemorrhage. The trials show that alteplase incr
 
 The time dependence we estimated for MT is very close to that reported from the trials. In the HERMES time-to-treatment analysis, each hour of delay to reperfusion was associated with a common odds ratio of 0.84 for less disability and an odds ratio of 0.81 for functional independence \citesupp{saver2016}. In MR CLEAN, the absolute treatment effect fell by about 6 percentage points per hour of delay to reperfusion \citesupp{fransen_time_2016}. Our estimate for MT alone, a loss of about 0.15 log odds units per hour, corresponds to an odds ratio of 0.86 per hour. In HERMES the benefit of MT was no longer statistically significant when arterial puncture was later than 7 hours 18 minutes after onset, although the point estimate still favoured treatment at 8 hours (common odds ratio 1.57) \citesupp{saver2016}. Our point estimate of the time at which benefit reached zero, 9.5 hours, is compatible with this, and in Figure~\ref{fig:s_learner_heatmap_log odds} the estimated benefit of MT alone was close to zero in each time band beyond 9 hours.
 
-The size of the benefit requires more careful comparison, because the comparator differs. The HERMES trials compared MT plus standard care with standard care alone in patients with a proven anterior circulation large vessel occlusion, most of whom received alteplase in both arms; functional independence at 90 days was achieved by 46.0\% and 26.5\% \citesupp{goyal2016}. Our treated groups are compared with patients who received no reperfusion treatment. On that basis, early MT alone was associated with an absolute gain of 17--18 percentage points and early combined treatment with a gain of 22--24 percentage points, and the proportions with a good outcome in the early combined group and its controls (46.5\% and 23.0\%) are similar to those in the two arms of HERMES, although our outcome also counts patients discharged no worse than their pre-stroke mRS and was measured at discharge rather than at 90 days. The trial contrast, MT added to IVT, is best approximated in our data by the difference between combined treatment and IVT alone at the same time to IVT. For IVT given at 60--180 minutes, MT within 180 minutes was associated with an additional 0.65--0.9 log odds units (odds ratios of about 1.9--2.4), a little below the HERMES common odds ratio of 2.49 \citesupp{goyal2016} and the 2.79 estimated at 3 hours \citesupp{saver2016}. At later MT times the increment in our data fell faster than in the trials: to about 0.2--0.4 log odds units at 3--5 hours and about 0.05 at 5--6 hours, against a common odds ratio of 1.98 at 6 hours in HERMES \citesupp{saver2016}. The within-patient comparison of Section~\ref{sec:te_sl_mt_time_by_ivt}, which compares each patient's predicted outcome with and without MT rather than different patients, shows the same decline more steeply: after IVT within two hours, the additional effect of MT was 0.57 log odds units with MT at 2 hours, 0.31 at 3 hours and zero by about 4.6 hours.
+The size of the benefit requires more careful comparison, because the comparator differs. The HERMES trials compared MT plus standard care with standard care alone in patients with a proven anterior circulation large vessel occlusion, most of whom received alteplase in both arms; functional independence at 90 days was achieved by 46.0\% and 26.5\% \citesupp{goyal2016}. Our treated groups are compared with patients who received no reperfusion treatment. On that basis, early MT alone was associated with an absolute gain of 17--18 percentage points and early combined treatment with a gain of 22--24 percentage points, and the proportions with a good outcome in the early combined group and its controls (46.7\% and 24.8\%) are similar to those in the two arms of HERMES, although our outcome also counts patients discharged no worse than their pre-stroke mRS and was measured at discharge rather than at 90 days. The trial contrast, MT added to IVT, is best approximated in our data by the difference between combined treatment and IVT alone at the same time to IVT. For IVT given at 60--180 minutes, MT within 180 minutes was associated with an additional 0.65--0.9 log odds units (odds ratios of about 1.9--2.4), a little below the HERMES common odds ratio of 2.49 \citesupp{goyal2016} and the 2.79 estimated at 3 hours \citesupp{saver2016}. At later MT times the increment in our data fell faster than in the trials: to about 0.2--0.4 log odds units at 3--5 hours and about 0.05 at 5--6 hours, against a common odds ratio of 1.98 at 6 hours in HERMES \citesupp{saver2016}. The within-patient comparison of Section~\ref{sec:te_sl_mt_time_by_ivt}, which compares each patient's predicted outcome with and without MT rather than different patients, shows the same decline more steeply: after IVT within two hours, the additional effect of MT was 0.57 log odds units with MT at 2 hours, 0.31 at 3 hours and zero by about 4.6 hours.
 
 There are several reasons to expect a smaller increment at later times in routine practice than in trials. Our IVT-only group includes patients without a large vessel occlusion and patients whose occlusion recanalised with IVT, so its outcomes are better than those of a trial control arm in which every patient had a persisting occlusion. Conversely, patients who proceed to MT after IVT are by definition those in whom IVT has not yet succeeded. Several of the HERMES trials selected patients using collateral or perfusion imaging, which enriches for slowly progressing infarcts in whom late reperfusion still helps \citesupp{goyal2016,saver2016}. Finally, disability at discharge may understate the benefit of MT, since patients with severe strokes continue to recover over the following months.
 
@@ -1621,7 +1621,7 @@ That the benefit of MT alone reached no effect at about 9.5 hours does not confl
 
 \subsection{Agreement between methods, and who benefits}
 
-The three causal methods agreed on the pattern of benefit. Matching, the S-learner and the causal forest make different modelling assumptions: matching compares like with like on a small set of prognostic features without a model of outcome, the S-learner relies on a flexible outcome model, and the causal forest combines an outcome model with a model of treatment assignment and is consistent if either is correctly specified. All three agreed that early combined treatment gave the largest benefit, followed by early MT alone, and that later treatment gave less, although the order of the smaller late-treatment groups differed between methods. Where the methods estimate the same quantity, the absolute gains from matching and from the causal forest agreed closely for every strategy, to within 2.7 percentage points: for example, 12.4 and 13.0 percentage points for early IVT alone, 17.2 and 17.5 for early MT alone, 23.5 and 23.7 for early combined treatment, and 8.3 and 8.5 for late MT alone. Neither the matching nor the primary causal forest analysis adjusted for onset-to-scan time. When the causal forest additionally adjusted for it, the estimates for the early strategies fell to 9.7, 12.0 and 15.6 percentage points, while those for the late strategies changed by 1.2 percentage points or less (Section~\ref{sec:sens_cf}). Onset-to-scan time largely determines whether early treatment is possible, so adjusting for it compares early-treated patients with untreated patients who were also scanned early, many of whom will have had a specific reason not to be treated; but it may also capture confounding, such as how a patient presents or the reasons for delay. The primary and adjusted estimates can be regarded as plausible upper and lower values for the effect of early treatment. Agreement between methods does not remove bias from confounders that none of them observe, but it makes it unlikely that the findings are an artefact of one model.
+The three causal methods agreed on the pattern of benefit. Matching, the S-learner and the causal forest make different modelling assumptions: matching compares like with like on a small set of prognostic features without a model of outcome, the S-learner relies on a flexible outcome model, and the causal forest combines an outcome model with a model of treatment assignment and is consistent if either is correctly specified. All three agreed that early combined treatment gave the largest benefit, followed by early MT alone, and that later treatment gave less, although the order of the smaller late-treatment groups differed between methods. Where the methods estimate the same quantity, the absolute gains from matching and from the causal forest agreed to within 3.7 percentage points for every strategy, and to within 2.0 percentage points except for late MT alone and early IVT with late MT: for example, 12.1 and 13.0 percentage points for early IVT alone, 16.6 and 17.5 for early MT alone, 21.9 and 23.7 for early combined treatment, and 5.1 and 8.5 for late MT alone. Neither the matching nor the primary causal forest analysis adjusted for onset-to-scan time. When the causal forest additionally adjusted for it, the estimates for the early strategies fell to 9.7, 12.0 and 15.6 percentage points, while those for the late strategies changed by 1.2 percentage points or less (Section~\ref{sec:sens_cf}). Onset-to-scan time largely determines whether early treatment is possible, so adjusting for it compares early-treated patients with untreated patients who were also scanned early, many of whom will have had a specific reason not to be treated; but it may also capture confounding, such as how a patient presents or the reasons for delay. The primary and adjusted estimates can be regarded as plausible upper and lower values for the effect of early treatment. Agreement between methods does not remove bias from confounders that none of them observe, but it makes it unlikely that the findings are an artefact of one model.
 
 The agreement with randomised trials, where trials exist, serves as a further check. The emulation recovered the absolute benefit of IVT and the time at which it is exhausted \citesupp{emberson_effect_2014}, the hourly decay of MT benefit \citesupp{fransen_time_2016,saver2016}, and the time dependence of the added value of IVT before MT \citesupp{kaesmacher2024}. Benchmarking an emulated target trial \citesupp{hernan2016} against known trial results is a recognised means of assessing whether observational data can support causal conclusions, and it gives some confidence in the estimates for which no trial exists, namely those for specific combinations of the two treatment times.
 

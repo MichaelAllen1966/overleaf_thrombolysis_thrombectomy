@@ -121,7 +121,7 @@
 %   2 = supplement only
 %   3 = everything (main paper + supplement)
 %   4 = title, abstract, introduction and discussion (with references)
-\newcommand{\compilemode}{3}
+\newcommand{\compilemode}{1}
 
 \newif\ifincludemain
 \newif\ifincludesupplement
@@ -190,7 +190,7 @@
 
 \ifincludemain
 %\section{References}
-\bibliographystyle{naturemag}
+\bibliographystyle{SageV} % Sage Vancouver (sagej package)
 %\bibliographystyle{plainnat}
 %\bibliographystyle{unsrt}
 %\bibliographystyle{unsrtnat}
@@ -210,7 +210,7 @@
 \include{chapters/8_supplement}
 \ifincludesupplement
 % Supplement has its own reference list (citations use \citesupp{...})
-\bibliographystylesupp{naturemag}
+\bibliographystylesupp{SageV}
 \bibliographysupp{references}
 \fi
 

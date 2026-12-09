@@ -69,7 +69,9 @@ Of the 74,678 patients in the final data set, 28,884 received IVT alone, 2,983 r
 
 \subsection{Treatment groups and outcome}\label{sec:supp_groups_outcome}
 
-Patients were grouped by the reperfusion treatment they received (IVT alone, MT alone, or IVT and MT combined) and by its timing, with each treatment classed as early ($\leq$270 min from stroke onset) or late ($>$270 min). The same groups were used in all three methods; descriptive statistics for each group are given in Table~\ref{tab:full_group_stats}.
+Patients were grouped by the reperfusion treatment they received (IVT alone, MT alone, or IVT and MT combined) and by its timing, with each treatment classed as early or late by its time from stroke onset: IVT was early if given within 270 minutes ($\leq$270) and MT if given before 270 minutes ($<$270), and each was late otherwise. A patient given late IVT and MT at exactly 270 minutes fits none of the strategies below; how such patients were handled is described in Section~\ref{sec:protocol}. This gives seven treatment strategies: early IVT only, late IVT only, early MT only, late MT only, early IVT and early MT, early IVT and late MT, and late IVT and late MT. There is no eighth strategy of late IVT with early MT, because IVT given after MT was an exclusion criterion, so MT given within 270 minutes cannot follow IVT given after 270 minutes.
+
+The reference group for every strategy was the same: the 37,647 patients who received neither IVT nor MT. Each strategy was compared with no reperfusion treatment, not with the other strategies, and each estimate is the effect of that strategy in the patients who received it (see below). Differences between strategies, such as early combined treatment against early IVT alone, are therefore comparisons of two separate estimates, each made against its own matched or model-based untreated comparison, rather than direct comparisons of the two treated groups. The same seven strategies and the same reference group were used in all three methods; descriptive statistics for each group are given in Table~\ref{tab:full_group_stats}.
 
 We defined a good outcome at discharge as a discharge mRS of 0--2, or a discharge mRS no worse than the patient's mRS before the stroke. The second criterion means that patients with disability before their stroke who returned to their previous level of function are counted as having a good outcome. All three methods estimated the effect of treatment in the patients who received it (the average treatment effect on the treated, ATT).
 
@@ -81,7 +83,29 @@ We applied three causal inference methods, each resting on different assumptions
 
 Target trial emulation applies the design of a randomised trial (eligibility criteria, treatment strategies, start of follow-up and outcome) to observational data, so that the analysis mirrors the trial that would ideally have been run \citesupp{hernan2016}. Matching stands in for randomisation by pairing each treated patient with an untreated patient who has similar measured characteristics, so that, provided there is no important unmeasured confounding, differences in outcome between the matched groups can be attributed to treatment.
 
-For each treatment group, we matched every treated patient to an untreated patient \citesupp{stuart2010matching} on the features found to significantly affect outcome or the probability of receiving IVT or MT: prior disability, age group (5-year bands), stroke severity band (NIHSS 0--4, 5--9, 10--14, \textit{et seq.}), atrial fibrillation (AF) diagnosis, anticoagulant use for AF, and diabetes. Matching was with replacement, but each untreated patient could serve as a control for at most three treated patients ($k=3$), so that no individual control carried undue weight in the comparison. Treated patients without a match (at most 3.4\% of any treatment group) were excluded to ensure common support between treated and control groups \citesupp{greifer2021matching}. The proportion of patients with a good outcome was then compared between treated patients and their matched controls.
+Matching was done separately for each of the seven treatment strategies, each time drawing controls from the same reference pool of 37,647 untreated patients. Within each strategy, every treated patient was exactly matched 1:1 to an untreated patient \citesupp{stuart2010matching} on the features found to significantly affect outcome or the probability of receiving IVT or MT: prior disability, age group (5-year bands, with open bands below 40 and from 90 years), stroke severity band (NIHSS 0--4, 5--9, 10--14, \textit{et seq.}), atrial fibrillation (AF) diagnosis, anticoagulant use for AF, and diabetes. Matching was with replacement, but each untreated patient could serve as a control for at most three treated patients ($k=3$), so that no individual control carried undue weight in the comparison. This limit applied within a strategy: the same untreated patient could also be a control in other strategies, so the matched control groups of different strategies overlap. Exact matching means that a control had the same value of every matching feature as the treated patient (for example, the same 5-year age band and the same 5-point NIHSS band, rather than the same age or NIHSS score); where several untreated patients matched, one was chosen at random with a fixed seed. Treated patients without a match (at most 3.4\% of any treatment group) were excluded to ensure common support between treated and control groups \citesupp{greifer2021matching}; this included any treated patient with a missing matching feature (NIHSS was missing for 67 patients in the cohort). Table~\ref{tab:matching_counts} gives, for each strategy, the number of patients who received it, the number matched and the number excluded for lack of a match. Because controls were matched to the patients in each strategy, the matched control groups differ between strategies in the same way as the treated groups do; for example, controls for the MT strategies had more severe strokes than controls for IVT alone. The matched characteristics of each strategy's treated patients and controls are given in Table~\ref{tab:matching}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Number of patients in each treatment strategy before and after matching in the target trial emulation. Each treated patient was exactly matched 1:1 to an untreated patient from the same pool of 37,647 untreated patients, used as the reference group for every strategy; an untreated patient could be a control up to three times within a strategy, and in more than one strategy. The number of matched controls in each strategy therefore equals the number of matched treated patients, counting a reused control once for each treated patient it was matched to. Early: IVT $\leq$270 and MT $<$270 minutes from onset; late: otherwise.}
+\label{tab:matching_counts}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Treatment strategy & Received & Matched (and matched controls) & Not matched, $n$ (\%) \\
+\midrule
+Early IVT only & 27,695 & 27,412 & 283 (1.0) \\
+Late IVT only & 1,189 & 1,180 & 9 (0.8) \\
+Early MT only & 1,107 & 1,069 & 38 (3.4) \\
+Late MT only & 1,876 & 1,825 & 51 (2.7) \\
+Early IVT + early MT & 2,309 & 2,277 & 32 (1.4) \\
+Early IVT + late MT & 2,714 & 2,674 & 40 (1.5) \\
+Late IVT + late MT & 141 & 141 & 0 (0.0) \\
+\midrule
+All treated & 37,031 & 36,578 & 453 (1.2) \\
+\bottomrule
+\end{tabular}
+\end{table} The proportion of patients with a good outcome was then compared between treated patients and their matched controls.
 
 \subsubsection{Explainable S-learner}\label{sec:supp_sl_methods}
 
@@ -225,7 +249,7 @@ The treatment groups differed considerably. Untreated patients were older (mean 
 \footnotesize
 \begin{longtable}[]{@{}llllllllll@{}}
 % Header on first page
-\caption{Descriptive statistics for each reperfusion treatment group (all 74,678 patients). Strategies are defined by early ($\leq$ 270 mins from onset) or late ($>$ 270 mins from onset) intravenous thrombolysis, mechanical thrombectomy, or their combination. Treatment times (minutes) are summarised for treated patients only. Year of admission is adjusted for in the causal forest, and onset-to-scan time (minutes) in a causal forest sensitivity analysis; onset-to-scan time in untreated patients includes implausibly long values (maximum 85,103 minutes), which inflate its mean and standard deviation but not its median. Ethnicity counts below 10 are suppressed. Missing values: NIHSS was missing for 67 patients, who were excluded from the causal forest (74,611 analysed); no other model feature (pre-stroke mRS, age, comorbidities, AF diagnosis, anticoagulant use for AF, onset-to-scan time, year, stroke team or ethnicity) had missing values.}
+\caption{Descriptive statistics for each reperfusion treatment group (all 74,678 patients). Strategies are defined by early (IVT $\leq$270 and MT $<$270 minutes from onset) or late (otherwise) intravenous thrombolysis, mechanical thrombectomy, or their combination. Treatment times (minutes) are summarised for treated patients only. Year of admission is adjusted for in the causal forest, and onset-to-scan time (minutes) in a causal forest sensitivity analysis; onset-to-scan time in untreated patients includes implausibly long values (maximum 85,103 minutes), which inflate its mean and standard deviation but not its median. Ethnicity counts below 10 are suppressed. Missing values: NIHSS was missing for 67 patients, who were excluded from the causal forest (74,611 analysed); no other model feature (pre-stroke mRS, age, comorbidities, AF diagnosis, anticoagulant use for AF, onset-to-scan time, year, stroke team or ethnicity) had missing values.}
 \label{tab:full_group_stats}\\
 \toprule
 Feature & Statistic & No treatment & Early IVT only & Late IVT only &
@@ -375,7 +399,7 @@ Table~\ref{tab:observed_outcomes} gives, for each treatment strategy in the coho
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Observed outcomes by treatment strategy, before adjustment. Good outcome: discharge mRS 0--2, or no worse than before the stroke. Length of stay in days, median (interquartile range). Early: $\leq$270 minutes from onset; late: $>$270 minutes. Counts below 10 are suppressed.}
+\caption{Observed outcomes by treatment strategy, before adjustment. Good outcome: discharge mRS 0--2, or no worse than before the stroke. Length of stay in days, median (interquartile range). Early: IVT $\leq$270 and MT $<$270 minutes from onset; late: otherwise. Counts below 10 are suppressed.}
 \label{tab:observed_outcomes}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -699,13 +723,13 @@ Some observations may be made:
 
 \section{Treatment effects}
 
-The main paper reports treatment effects for a good outcome at discharge, defined as a discharge mRS of 0--2, or a discharge mRS no worse than the patient's pre-stroke mRS. This section gives further detail of each analysis for that outcome. Treatment groups are as defined in the main paper: thrombolysis and thrombectomy, alone or combined, each given early ($\leq$270 minutes after stroke onset) or late ($>$270 minutes).
+The main paper reports treatment effects for a good outcome at discharge, defined as a discharge mRS of 0--2, or a discharge mRS no worse than the patient's pre-stroke mRS. This section gives further detail of each analysis for that outcome. Treatment groups are as defined in the main paper: thrombolysis and thrombectomy, alone or combined, each given early (IVT $\leq$270 and MT $<$270 minutes after stroke onset) or late (otherwise).
 
 Table~\ref{tab:effects} gives the estimated effect of each treatment strategy by method, as shown in Figure~\ref{fig:effects} of the main paper.
 
 \begin{table}[htbp]
 \centering
-\caption{Estimated effect of each treatment strategy on a good outcome at discharge (mRS 0--2, or no worse than before the stroke), by method. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Target trial emulation: percentage with a good outcome in treated patients and matched controls, and the difference (percentage points), with 95\% confidence intervals. S-learner: odds ratio, treated \textit{vs} untreated (the exponentiated mean of the individual log odds ratios; 95\% CI from 30 bootstrap refits of the model). Causal forest: average treatment effect in the treated, percentage points (95\% CI); 67 patients with missing data excluded. $n$: patients in each group before matching. $^{**}p<0.01$. The estimates are shown in Figure~\ref{fig:effects} of the main paper.}
+\caption{Estimated effect of each treatment strategy on a good outcome at discharge (mRS 0--2, or no worse than before the stroke), by method. Early: IVT $\leq$270 and MT $<$270 minutes from onset; late: otherwise. Target trial emulation: percentage with a good outcome in treated patients and matched controls, and the difference (percentage points), with 95\% confidence intervals. S-learner: odds ratio, treated \textit{vs} untreated (the exponentiated mean of the individual log odds ratios; 95\% CI from 30 bootstrap refits of the model). Causal forest: average treatment effect in the treated, percentage points (95\% CI); 67 patients with missing data excluded. $n$: patients in each group before matching. $^{**}p<0.01$. The estimates are shown in Figure~\ref{fig:effects} of the main paper.}
 \label{tab:effects}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrll@{}}
@@ -732,7 +756,7 @@ Table~\ref{tab:matching} gives the characteristics of treated patients and their
 
 {\small
 \begin{longtable}[]{@{}llllr@{}}
-\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: $\leq$270 minutes from onset; late: $>$270 minutes. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis, anticoagulant use for AF and diabetes; each control could be used for up to three treated patients. SMD: standardised mean difference, the treated mean minus the untreated mean divided by the pooled standard deviation; an absolute SMD below 0.1 is usually taken to show good balance.}\\
+\caption{Characteristics of treated patients and their matched untreated controls in the target trial emulation, by treatment strategy. Values are mean (standard deviation); for yes/no characteristics the mean is the proportion of patients. $n$: matched treated patients. Early: IVT $\leq$270 and MT $<$270 minutes from onset; late: otherwise. Patients were matched on pre-stroke disability, age band, NIHSS band, AF diagnosis, anticoagulant use for AF and diabetes; each control could be used for up to three treated patients. SMD: standardised mean difference, the treated mean minus the untreated mean divided by the pooled standard deviation; an absolute SMD below 0.1 is usually taken to show good balance.}\\
 \toprule
 \textbf{Treatment group} & \textbf{Feature} & \textbf{Treated} & \textbf{Untreated} & \textbf{SMD} \\
 \midrule
@@ -808,7 +832,7 @@ The figure contains three plots. The left plot shows mean discharge mRS, where a
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{images/target_trial_emulation/non_mild_stroke_early_arrival_good_outcome_target_trial.png}
-    \caption{Target trial emulation of reperfusion-treatment timing strategies and discharge outcomes, using matched treated and control patients. The left plot shows estimated mean discharge modified Rankin Scale (mRS), the middle plot the proportion achieving a good outcome (discharge mRS 0--2, or no worse than the pre-stroke mRS), and the right plot length of stay. Patients receiving each treatment strategy are shown in red and their matched untreated comparators in blue. Strategies are defined by early ($\leq$ 270 mins from onset) or late ($>$ 270 mins from onset) intravenous thrombolysis, mechanical thrombectomy, or their combination. Points denote estimated outcomes and horizontal bars 95\% confidence intervals; p-values indicate the treated--untreated comparison within each treatment group, with sample sizes shown. Lower mRS and higher proportions with a good outcome indicate more favourable outcomes.}
+    \caption{Target trial emulation of reperfusion-treatment timing strategies and discharge outcomes, using matched treated and control patients. The left plot shows estimated mean discharge modified Rankin Scale (mRS), the middle plot the proportion achieving a good outcome (discharge mRS 0--2, or no worse than the pre-stroke mRS), and the right plot length of stay. Patients receiving each treatment strategy are shown in red and their matched untreated comparators in blue. Strategies are defined by early (IVT $\leq$270 and MT $<$270 minutes from onset) or late (otherwise) intravenous thrombolysis, mechanical thrombectomy, or their combination. Points denote estimated outcomes and horizontal bars 95\% confidence intervals; p-values indicate the treated--untreated comparison within each treatment group, with sample sizes shown. Lower mRS and higher proportions with a good outcome indicate more favourable outcomes.}
     \label{fig:target_trial}
 \end{figure}
 

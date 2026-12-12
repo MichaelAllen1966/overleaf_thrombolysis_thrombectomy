@@ -27,7 +27,8 @@
 \usepackage{pdflscape} % To create landscape pages that show as landscape in PDF viewer
 \usepackage{ragged2e} % Better right ragged edges (allows hyphenation)
 \usepackage{subcaption} % Allows use of subfigures
-\usepackage[super]{natbib} % Citations using superscript
+\usepackage[super,sort&compress]{natbib} % Citations using superscript
+\setcitestyle{citesep={,}} % Separate superscript citations with commas (e.g. 2,3), not semicolons
 \usepackage{multibib} % Separate reference lists for main paper and supplement
 \newcites{supp}{Supplementary references}
 \makeatletter
@@ -121,7 +122,7 @@
 %   2 = supplement only
 %   3 = everything (main paper + supplement)
 %   4 = title, abstract, introduction and discussion (with references)
-\newcommand{\compilemode}{1}
+\newcommand{\compilemode}{3}
 
 \newif\ifincludemain
 \newif\ifincludesupplement

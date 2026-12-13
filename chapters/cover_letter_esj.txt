@@ -1,0 +1,15 @@
+Dear Editor,
+
+Please consider our manuscript, "Timing of thrombolysis and thrombectomy and outcome in patients with acute ischaemic stroke arriving at hospital within six hours of onset", for publication as an original research article in the European Stroke Journal.
+
+Trials have studied thrombolysis (IVT) and thrombectomy (MT) largely in isolation, yet in routine care MT often follows IVT by hours. Using national registry data for 77,064 patients in England and Wales, we applied three causal methods within a target trial framework to estimate their effectiveness, alone and combined, by time to treatment.
+
+Every treatment group benefited. Early IVT plus early MT gave the largest gain (18-24 percentage points), and benefit declined with time in line with the trials. Early IVT added substantial benefit to MT, but after IVT the additional benefit of MT was lost sooner, beyond about 5-6 hours from onset. These findings bear directly on how European services organise local thrombolysis, transfer and thrombectomy.
+
+The manuscript is not under consideration elsewhere, and all authors approved it. Ajay Bhalla and Martin James are current and former Clinical Directors of SSNAP; there are no other conflicts. The work was funded by NIHR, and all code is openly available.
+
+Yours sincerely,
+
+Dr Michael Allen, on behalf of all authors
+University of Exeter Medical School
+m.allen@exeter.ac.uk

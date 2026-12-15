@@ -1,6 +1,6 @@
 Dear Editor,
 
-Please consider our manuscript, "Timing of thrombolysis and thrombectomy and outcome in patients with acute ischaemic stroke arriving at hospital within six hours of onset", for publication as an original research article in the European Stroke Journal.
+Please consider our manuscript, "Thrombolysis and thrombectomy timing and outcome in patients with ischaemic stroke arriving within six hours of onset: target trial emulation and causal machine learning using English and Welsh registry data", for publication as an original research article in the European Stroke Journal.
 
 Trials have studied thrombolysis (IVT) and thrombectomy (MT) largely in isolation, yet in routine care MT often follows IVT by hours. Using national registry data for 77,064 patients in England and Wales, we applied three causal methods within a target trial framework to estimate their effectiveness, alone and combined, by time to treatment.
 

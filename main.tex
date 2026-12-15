@@ -5,9 +5,12 @@
 % Choose what to compile by setting \compilemode:
 %   1 = main paper only (no supplement)
 %   2 = supplement only
-%   3 = everything (main paper + supplement)
+%   3 = everything: main paper, references, additional information, then supplement
 %   4 = title, abstract, introduction and discussion (with references)
-\newcommand{\compilemode}{2}
+%   5 = additional information only (chapters/7_additional: acknowledgements,
+%       contributions, statements and declarations), without the title material
+% Mode 1 does not include the additional information (compile mode 5 for it on its own)
+\newcommand{\compilemode}{3}
 
 % Formatting
 \DeclareUnicodeCharacter{2060}{\nolinebreak} % Prevent unicode (U+2060) error on local complile
@@ -137,7 +140,8 @@
   \or \includemainfalse \includesupplementtrue  % 2: supplement only
   \or \includemaintrue  \includesupplementtrue  % 3: everything
   \or \includemaintrue  \includesupplementfalse % 4: title, abstract, introduction, discussion
-  \else \errmessage{compilemode must be 1, 2, 3 or 4}
+  \or \includemainfalse \includesupplementfalse % 5: additional information only
+  \else \errmessage{compilemode must be 1, 2, 3, 4 or 5}
 \fi
 
 % Main paper only: exclude the supplement from typesetting but keep its
@@ -145,8 +149,9 @@
 % Each mode reads the labels saved by the last compile that typeset the other
 % part, so compile in mode 3 after changing either part.
 \ifnum\compilemode=1
-  \includeonly{chapters/1_header,chapters/3_intro,chapters/4_methods,chapters/5_results,chapters/6_discussion,chapters/7_additional}
+  \includeonly{chapters/1_header,chapters/3_intro,chapters/4_methods,chapters/5_results,chapters/6_discussion}
 \fi
+% Everything: compile mode 3 has no \includeonly, so every part is typeset
 % Supplement only: exclude the main chapters but keep their labels
 \ifnum\compilemode=2
   \includeonly{chapters/1_header,chapters/8_supplement}
@@ -155,6 +160,17 @@
 % back matter and supplement from typesetting but keep their labels
 \ifnum\compilemode=4
   \includeonly{chapters/1_header,chapters/3_intro,chapters/6_discussion}
+\fi
+% Additional information only: chapters/7_additional, with no title material
+\ifnum\compilemode=5
+  \includeonly{chapters/7_additional}
+\fi
+
+% Title material (title, authors, keywords, ORCID iDs) in every mode except 5
+\newif\ifincludetitle
+\includetitletrue
+\ifnum\compilemode=5
+  \includetitlefalse
 \fi
 
 % Number for supplementary material
@@ -173,10 +189,35 @@
 
 % Ignore title and abstract in word count
 %TC:ignore
+\ifincludetitle
 \include{chapters/1_header}
 \maketitle
 
 \input{chapters/1a_header_extra} % \input, not \include: no page break, and not skipped by \includeonly
+
+% Word counts for the main paper, on the title page: compile mode 1 only.
+% Counted once from the compiled PDFs (modes 1 and 5) on 15 December 2026 and
+% hard-coded here, so recount and update these numbers after editing the text.
+\ifnum\compilemode=1
+\medskip
+\noindent\textbf{Word counts} (from the compiled PDF)\\[2pt]
+{\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Part & Words \\
+\midrule
+Title page & 188 \\
+Abstract & 490 \\
+Introduction, methods, results, discussion and conclusion$^{a}$ & 3,022 \\
+References & 643 \\
+Declarations & 457 \\
+\midrule
+Total (including title page, abstract, and declarations)& 4,800 \\
+\bottomrule
+\end{tabular}\\[2pt]
+$^{a}$Including section headings and figure captions.}
+\fi
+\fi
 
 \ifincludemain
 \input{chapters/2_abstract}
@@ -195,7 +236,6 @@
 \includepart{chapters/4_methods}
 \includepart{chapters/5_results}
 \includepart{chapters/6_discussion}
-\includepart{chapters/7_additional}
 
 \ifincludemain
 %\section{References}
@@ -206,6 +246,11 @@
 \bibliography{references}
 
 \fi
+
+%%%%%%%% Additional information (acknowledgements, contributions, declarations)
+% After the references and before the supplement. Typeset in compile modes 3
+% and 5 only; excluded by \includeonly in modes 1, 2 and 4.
+\includepart{chapters/7_additional}
 
 
 %%%%%%%% Supplement

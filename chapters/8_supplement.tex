@@ -1,5 +1,14 @@
 \centerline{{\huge Supplementary Material}}
 
+% Table of contents for the supplement only (titletoc partial contents)
+\startcontents[supplement]
+\printcontents[supplement]{}{1}[2]{%
+  % Wider number columns so labels such as S10.1 do not run into titles
+  \titlecontents{section}[2.3em]{\addvspace{1em}\bfseries}{\contentslabel{2.3em}}{\hspace*{-2.3em}}{\hfill\contentspage}%
+  \dottedcontents{subsection}[5.6em]{}{3.3em}{1pc}%
+  \section*{Contents}}
+\newpage
+
 \section{Data cleaning}\label{sec:supp_cleaning}
 
 The study used an extract of SSNAP data for stroke admissions in 2020--2025 (Healthcare Quality Improvement Partnership data request HQIP515), with one record per admission. To protect anonymity, the extract gave age in 5-year bands, arrival date as month and year, arrival time in 4-hour periods, and event times in minutes relative to arrival at the first admitting stroke team. The extract was cleaned with a single notebook (\texttt{data/sam3/clean\_data.ipynb} in the code repository; Section~\ref{sec:supp_code}), which derived the variables used in the study, set implausible or inconsistent values to missing, and removed records that could not be used (Figure~\ref{fig:flow_cleaning}).
@@ -766,7 +775,7 @@ Figure \ref{fig:dag} shows the presumed DAG for outcome and treatment choice, co
 \begin{figure}
     \centering
     \includegraphics[width=1\linewidth]{images/thrombolysis_thrombectomy_non_mild_stroke_early_arrival_dag.png}
-    \caption{A presumed Directed Acyclic Graph, used to structure models. The DAG is a consolidation of knowledge from multiple sources, including correlation analysis, feature selection, temporal knowledge of order of events, literature evidence, and clinician review. Solid lines and dashed lines distinguish stronger and weaker effects.}
+    \caption{A presumed Directed Acyclic Graph, used to structure models. The DAG is a consolidation of knowledge from multiple sources, including correlation analysis, feature selection, temporal knowledge of order of events, literature evidence, and clinician review. Solid and dashed lines distinguish stronger and weaker effects.}
     \label{fig:dag}
 \end{figure}
 

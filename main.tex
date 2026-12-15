@@ -1,5 +1,14 @@
 \documentclass{article}
 
+
+%%%%%%% Compile mode %%%%%%%%
+% Choose what to compile by setting \compilemode:
+%   1 = main paper only (no supplement)
+%   2 = supplement only
+%   3 = everything (main paper + supplement)
+%   4 = title, abstract, introduction and discussion (with references)
+\newcommand{\compilemode}{2}
+
 % Formatting
 \DeclareUnicodeCharacter{2060}{\nolinebreak} % Prevent unicode (U+2060) error on local complile
 \frenchspacing % No double spacing between sentences
@@ -50,6 +59,10 @@
 
 
 \usepackage{titlesec} % For title spacing
+\usepackage{titletoc} % Separate table of contents for the supplement
+% Define the supplement contents counter here, so that the supplement's .aux
+% can still be read when the supplement is not typeset (compile mode 1 or 4)
+\makeatletter\newcounter{ttl@toc@supplement}\makeatother
 \usepackage[toc,page]{appendix}
 \usepackage{url} % Tidy web links
 \usepackage[utf8]{inputenc}
@@ -116,13 +129,6 @@
   \fi}
 \makeatother
 
-%%%%%%% Compile mode %%%%%%%%
-% Choose what to compile by setting \compilemode:
-%   1 = main paper only (no supplement)
-%   2 = supplement only
-%   3 = everything (main paper + supplement)
-%   4 = title, abstract, introduction and discussion (with references)
-\newcommand{\compilemode}{1}
 
 \newif\ifincludemain
 \newif\ifincludesupplement
